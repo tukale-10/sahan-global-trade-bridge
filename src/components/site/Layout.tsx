@@ -40,6 +40,7 @@ export function Header() {
           <Dropdown label="Corporate" items={corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)} />
           <Dropdown label="Sectors" items={sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)} />
           <Link to="/services" className={linkCls}>Services</Link>
+          <Dropdown label="Case Studies" items={[<Link key="finished-projects" to="/finished-projects" className={itemCls}>Finished Projects</Link>]} />
           <Link to="/contact" className={linkCls}>Contact us</Link>
         </nav>
         <Link to="/contact" className="hidden rounded-md bg-accent px-4 py-2 font-display text-sm font-bold text-accent-foreground hover:opacity-90 lg:inline-block">Have any Questions?</Link>
@@ -53,6 +54,8 @@ export function Header() {
           <p className="px-3 pt-3 text-xs font-bold uppercase text-muted-foreground">Sectors</p>
           {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)}
           <Link to="/services" className={itemCls}>Services</Link>
+          <p className="px-3 pt-3 text-xs font-bold uppercase text-muted-foreground">Case Studies</p>
+          <Link to="/finished-projects" className={itemCls}>Finished Projects</Link>
           <Link to="/contact" className={itemCls}>Contact us</Link>
         </nav>
       )}
@@ -87,6 +90,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm opacity-90">
             {corporate.map((c) => <li key={c.to}><Link to={c.to} className="hover:text-accent">{c.title}</Link></li>)}
             <li><Link to="/services" className="hover:text-accent">Services</Link></li>
+            <li><Link to="/finished-projects" className="hover:text-accent">Finished Projects</Link></li>
           </ul>
         </div>
         <div>

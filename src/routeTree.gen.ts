@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BrandsCertificatesRouteImport } from './routes/brands-certificates'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FinishedProjectsRouteImport } from './routes/finished-projects'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as OurDifferenceRouteImport } from './routes/our-difference'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -37,6 +38,11 @@ const BrandsCertificatesRoute = BrandsCertificatesRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinishedProjectsRoute = FinishedProjectsRouteImport.update({
+  id: '/finished-projects',
+  path: '/finished-projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionVisionRoute = MissionVisionRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
+  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
+  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
+  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
+    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
+    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
+    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BrandsCertificatesRoute: typeof BrandsCertificatesRoute
   ContactRoute: typeof ContactRoute
+  FinishedProjectsRoute: typeof FinishedProjectsRoute
   MissionVisionRoute: typeof MissionVisionRoute
   OurDifferenceRoute: typeof OurDifferenceRoute
   ServicesRoute: typeof ServicesRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finished-projects': {
+      id: '/finished-projects'
+      path: '/finished-projects'
+      fullPath: '/finished-projects'
+      preLoaderRoute: typeof FinishedProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mission-vision': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BrandsCertificatesRoute: BrandsCertificatesRoute,
   ContactRoute: ContactRoute,
+  FinishedProjectsRoute: FinishedProjectsRoute,
   MissionVisionRoute: MissionVisionRoute,
   OurDifferenceRoute: OurDifferenceRoute,
   ServicesRoute: ServicesRoute,
