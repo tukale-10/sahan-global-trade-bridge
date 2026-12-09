@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BrandsCertificatesRouteImport } from './routes/brands-certificates'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MissionVisionRouteImport } from './routes/mission-vision'
+import { Route as OurDifferenceRouteImport } from './routes/our-difference'
+import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
+import { Route as SectorsSlugRouteImport } from './routes/sectors/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsCertificatesRoute = BrandsCertificatesRouteImport.update({
+  id: '/brands-certificates',
+  path: '/brands-certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissionVisionRoute = MissionVisionRouteImport.update({
+  id: '/mission-vision',
+  path: '/mission-vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurDifferenceRoute = OurDifferenceRouteImport.update({
+  id: '/our-difference',
+  path: '/our-difference',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsSlugRoute = SectorsSlugRouteImport.update({
+  id: '/sectors/$slug',
+  path: '/sectors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands-certificates': typeof BrandsCertificatesRoute
+  '/contact': typeof ContactRoute
+  '/mission-vision': typeof MissionVisionRoute
+  '/our-difference': typeof OurDifferenceRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands-certificates': typeof BrandsCertificatesRoute
+  '/contact': typeof ContactRoute
+  '/mission-vision': typeof MissionVisionRoute
+  '/our-difference': typeof OurDifferenceRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands-certificates': typeof BrandsCertificatesRoute
+  '/contact': typeof ContactRoute
+  '/mission-vision': typeof MissionVisionRoute
+  '/our-difference': typeof OurDifferenceRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/brands-certificates'
+    | '/contact'
+    | '/mission-vision'
+    | '/our-difference'
+    | '/products/$slug'
+    | '/sectors/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/brands-certificates'
+    | '/contact'
+    | '/mission-vision'
+    | '/our-difference'
+    | '/products/$slug'
+    | '/sectors/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/brands-certificates'
+    | '/contact'
+    | '/mission-vision'
+    | '/our-difference'
+    | '/products/$slug'
+    | '/sectors/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BrandsCertificatesRoute: typeof BrandsCertificatesRoute
+  ContactRoute: typeof ContactRoute
+  MissionVisionRoute: typeof MissionVisionRoute
+  OurDifferenceRoute: typeof OurDifferenceRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
+  SectorsSlugRoute: typeof SectorsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands-certificates': {
+      id: '/brands-certificates'
+      path: '/brands-certificates'
+      fullPath: '/brands-certificates'
+      preLoaderRoute: typeof BrandsCertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mission-vision': {
+      id: '/mission-vision'
+      path: '/mission-vision'
+      fullPath: '/mission-vision'
+      preLoaderRoute: typeof MissionVisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-difference': {
+      id: '/our-difference'
+      path: '/our-difference'
+      fullPath: '/our-difference'
+      preLoaderRoute: typeof OurDifferenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/$slug': {
+      id: '/sectors/$slug'
+      path: '/sectors/$slug'
+      fullPath: '/sectors/$slug'
+      preLoaderRoute: typeof SectorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BrandsCertificatesRoute: BrandsCertificatesRoute,
+  ContactRoute: ContactRoute,
+  MissionVisionRoute: MissionVisionRoute,
+  OurDifferenceRoute: OurDifferenceRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
+  SectorsSlugRoute: SectorsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

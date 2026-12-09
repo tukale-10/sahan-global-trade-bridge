@@ -1,0 +1,214 @@
+const U = "https://sahanexport.com/wp-content/uploads";
+
+export const company = {
+  name: "Sahan Export LLC",
+  logo: `${U}/2026/06/logo-horisontal.png`,
+  phone: "+90 (212) 5349344",
+  fax: "+90 (212) 5349344",
+  email: "info@sahanexport.com",
+  address:
+    "Molla Gürani Mah. Sadi Çeşmesi Sok. Başak İş Merk. No: 25 Kat: 2 Daire: 21 / 34093 Fatih / İstanbul",
+  social: {
+    facebook: "https://www.facebook.com/sahanexport",
+    x: "https://x.com/sahanexport",
+    linkedin: "https://tr.linkedin.com/company/sahan-export-ltd-sti",
+  },
+  map: "https://maps.google.com/?cid=17272007896848992381",
+};
+
+export const heroImage = `${U}/2024/12/pexels-photo-3840441.jpeg`;
+export const heroSlides = [
+  `${U}/2024/12/pexels-photo-3840441.jpeg`,
+  `${U}/2024/12/ANA-EKRAN-TASITLAR.png`,
+  `${U}/2024/12/ANA-EKRAN-DEMIR-CELIK.gif`,
+  `${U}/2024/12/ANA-EKRAN-DEMIR.jpg`,
+  `${U}/2024/12/elektrik-1.png`,
+  `${U}/2024/12/ruzgar.png`,
+];
+
+export const staff = [
+  { name: "Refik BOZTEPE", role: "Export & Operation Executive", email: "export@sahanexport.com", phones: ["+90 544 371 11 94"] },
+  { name: "Abdirasak ALIMAD", role: "", email: "alimad@sahanexport.com", phones: ["+90 507 651 99 22"] },
+  { name: "Abdinur AHMED", role: "Sales & Marketing Executive", email: "export2@sahanexport.com", phones: ["+90 552 211 13 60"] },
+  { name: "A.Yusuf OSMAN", role: "", email: "yusuf@sahanexport.com", phones: ["+90 532 219 12 59"] },
+  { name: "Hasan Kafi MOHAMED", role: "Managing Director", email: "hasan@sahanexport.com", phones: ["+90 553 309 09 04"] },
+  { name: "Abdirashid OMAR", role: "", email: "omar@sahanexport.com", phones: ["+90 542 550 12 40", "+251 92 928 8409"] },
+];
+
+export const corporate = [
+  { to: "/about", title: "About Us", img: `${U}/2024/12/Adsiz-tasarim-2-3.png` },
+  { to: "/mission-vision", title: "Mission & Vision", img: `${U}/2024/12/Adsiz-tasarim-3-1.png` },
+  { to: "/our-difference", title: "Our Difference", img: `${U}/2024/12/Adsiz-tasarim-4-1.png` },
+  { to: "/brands-certificates", title: "Our Brands & Certificates", img: `${U}/2024/12/Adsiz-tasarim-5-1.png` },
+] as const;
+
+export type Block = { heading?: string; items?: string[]; text?: string };
+export type Sector = {
+  slug: string;
+  title: string;
+  tagline?: string;
+  intro: string[];
+  blocks: Block[];
+  gallery: string[];
+  cards?: { title: string; img: string; product?: string }[];
+  note?: string;
+};
+
+const g = (base: string, names: string[]) => names.map((n) => `${U}/${base}/${n}`);
+
+export const sectors: Sector[] = [
+  {
+    slug: "construction-materials",
+    title: "Construction Materials",
+    tagline: "Steel products",
+    intro: ["A full range of steel products for construction and industry, exported from Türkiye."],
+    blocks: [],
+    gallery: [],
+    cards: [], // filled from products below
+  },
+  {
+    slug: "agricultural-equipments",
+    title: "Agricultural Equipments",
+    tagline: "Greenhouse materials | Farm machineries | Irrigation systems",
+    intro: [
+      "Sahan Export ltd provides farm tools and equipment that are utilized for various tasks on a farm, from planting to protecting, from fertilization to harvest. Our products meet customer needs in terms of functionality, affordability, quality, size, and capacities.",
+      "Among the equipment that Sahan offers are;",
+    ],
+    blocks: [
+      { heading: "Farm machineries", items: ["Soil processing machines", "Seed drill machines", "Spraying machines", "Harvester machines"] },
+      { heading: "Irrigation systems", items: ["Linear İrrigation System", "Center Pivot System"] },
+      { heading: "Greenhouse materials" },
+    ],
+    gallery: g("2025/01", ["Greenhouse-system-1024x768.jpg", "1-3.png", "2-3.png", "3-3.png", "4-3.png", "5-3.png", "6-3.png", "7-1.png", "8-1.png", "9-1.png", "10.png", "11.png", "12.png", "Adsiz-tasarim-16.png", "Adsiz-tasarim-17.png"]),
+  },
+  {
+    slug: "electric-materials",
+    title: "Electric Materials",
+    tagline: "Power plant system and installation | Solar energy systems",
+    intro: [
+      "Sahan Export Ltd. has been working for 13 years in the electrical equipment service department and deals with all the equipment intended to complete the electrical projects until it is finished.",
+      "It has also implemented more than 5 large-scale projects that include power lighting, installation of machines and industrial projects.",
+    ],
+    blocks: [
+      {
+        heading: "Among the sectors in which Sahan export Ltd operates",
+        items: ["Power plant system and installation", "Generators", "Transmission lines and wires", "Electrical materials", "Industrial machine equipment’s", "Solar energy systems"],
+      },
+    ],
+    gallery: g("2025/01", ["1-2.png", "2-2.png", "3-2.png", "4-2.png", "5-2.png", "6-2.png"]),
+  },
+  {
+    slug: "foodstuffs-consumer-products",
+    title: "Foodstuffs & Consumer Products",
+    intro: [
+      "SAHAN FOREIGN TRADE has been in the business of FOOD sector, established with the intent to serve the east african Community.",
+      "Over the last 13 years the firm has enjoyed substantial growth, especially in the Ethiopia and somalia.",
+    ],
+    blocks: [],
+    gallery: g("2025/01", ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"]),
+  },
+  {
+    slug: "home-office-school-furnitures",
+    title: "Home, Office & School Furnitures",
+    intro: [
+      "With our durable and attractive furniture options, you will experience a place of comfort and style with quality and cost-effectiveness.",
+      "Here is a list of some typical pieces of furniture that Sahan export ltd. offers for offices, schools, and homes:",
+    ],
+    blocks: [
+      { heading: "Office equipment", text: "Desks, chairs, file cabinets, bookcases, conference tables, ergonomic accessories, reception desks, and office partitions." },
+      { heading: "School furniture", text: "Desks, chairs, bookcases, blackboards, whiteboards, science lab tables, and student lounge furniture." },
+      { heading: "Furniture for the home", text: "Sofas, chairs, coffee tables, dining tables, beds, nightstands, entertainment centers, rugs, lamps, and storage options (bookcases, storage ottomans, etc.)" },
+    ],
+    gallery: g("2025/01", ["1-1.png", "2-1.png", "3-1.png", "4-1.png", "5-1.png", "6-1.png", "7.png", "8.png", "9.png"]),
+    note: "Contact us for hundreds of different types of products and catalogues.",
+  },
+  {
+    slug: "tanker-trailer",
+    title: "Tanker and Trailers",
+    intro: [],
+    blocks: [],
+    gallery: [],
+    cards: [
+      { title: "Petrol Tanker", img: `${U}/2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg` },
+      { title: "LPG Tanker", img: `${U}/2025/01/tanker-dis-ticaret-firmasi-1.jpg` },
+      { title: "Lowbed", img: `${U}/2025/01/lowbed-dis-ticaret-firmasi-5.jpg` },
+      { title: "Tipper", img: `${U}/2025/01/tipper-dis-ticaret-firmasi-2.jpg` },
+      { title: "Multi Cargo Carrier", img: `${U}/2025/01/multi-cargo-carrier-dis-ticaret-firmasi-1.jpg` },
+      { title: "Flatbed", img: `${U}/2025/01/flatbed-dis-ticaret-firmasi-1.jpg` },
+    ],
+  },
+];
+
+export type Spec = { label: string; value: string };
+export type Variant = { title?: string; specs: Spec[]; note?: string; gallery: string[] };
+export type Product = { slug: string; title: string; subtitle: string; thumb: string; variants: Variant[] };
+const s = (...p: [string, string][]) => p.map(([label, value]) => ({ label, value }));
+
+export const products: Product[] = [
+  {
+    slug: "deformed-reinforcing-steel-bars", title: "Deformed Reinforcing Steel Bars", subtitle: "Steel Bar", thumb: `${U}/2024/12/crop-0-0-436-280-0-1-3.png`,
+    variants: [{ specs: s(["Length", "6 Meters up to 16 Meters"], ["Dimension", "Once folded bundles available"], ["Diameters Range", "Ø 8 mm – Ø 50 mm"], ["Lengths Range", "6 mt – 18 mt"]), gallery: g("2024/12", ["1-4.png", "2-5.png", "3-5.png", "4-4.png"]) }],
+  },
+  {
+    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: `${U}/2024/12/2-4.png`,
+    variants: [
+      { specs: s(["Size", "12x4mm – 100x12mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & painted", gallery: g("2024/12", ["1-5.png", "2-6.png"]) },
+      { title: "Hot Rolled Sheets", specs: s(["Thickness", "1.30mm – 50.00mm"], ["Width", "1000mm – 1500mm – 2000mm"], ["Length", "2000mm – 12000mm"]), gallery: [] },
+      { title: "Cold Rolled Sheets", specs: s(["Thickness", "0.30mm – 2.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 6000mm"]), gallery: [] },
+    ],
+  },
+  {
+    slug: "round-tube-products", title: "Round Tube Products", subtitle: "Steel Products : ROUND TUBES", thumb: `${U}/2024/12/3-4.png`,
+    variants: [{ specs: s(["Diameter", "Ø 16mm – Ø 165mm"], ["Thickness", "0.60mm – 6.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: g("2024/12", ["1-6.png", "2-7.png", "3-6.png"]) }],
+  },
+  {
+    slug: "square-tubes", title: "Square Tubes", subtitle: "Steel Products", thumb: `${U}/2024/12/4-3.png`,
+    variants: [{ specs: s(["Size", "20x20mm – 200x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), gallery: g("2024/12", ["1-7.png", "2-8.png", "3-7.png"]) }],
+  },
+  {
+    slug: "rectangular-tubes", title: "Rectangular Tubes", subtitle: "Steel Products", thumb: `${U}/2024/12/5-4.png`,
+    variants: [{ specs: s(["Size", "20x30mm – 250x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: g("2024/12", ["1-8.png", "2-9.png", "3-8.png", "4-5.png"]) }],
+  },
+  {
+    slug: "equal-angle-bars", title: "Equal Angle Bars", subtitle: "Steel Products", thumb: `${U}/2024/12/6-3.png`,
+    variants: [{ specs: s(["Size", "20x20mm – 120x120mm"], ["Thickness", "2.50mm – 12.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as hot dipped galvanized and sand blasted & painted", gallery: g("2024/12", ["1-9.png", "2-10.png", "3-9.png"]) }],
+  },
+  {
+    slug: "square-bars", title: "Square Bars", subtitle: "Steel Products", thumb: `${U}/2024/12/7-3.png`,
+    variants: [{ specs: s(["Size", "7x7mm – 25x25mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: g("2024/12", ["1-10.png", "2-11.png"]) }],
+  },
+  {
+    slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: `${U}/2024/12/8-3.png`,
+    variants: [{ specs: s(["Diameter", "5.0mm – 32.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: g("2024/12", ["1-11.png", "2-12.png", "3-10.png"]) }],
+  },
+  {
+    slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: `${U}/2024/12/9-3.png`,
+    variants: [
+      { title: "Chequered Steel Plate (Tear Drop Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: g("2024/12", ["1-12.png", "2-13.png", "3-11.png"]) },
+      { title: "Chequered Steel Plate (Diamond Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: g("2024/12", ["1-13.png", "2-14.png", "3-12.png"]) },
+    ],
+  },
+];
+
+export const certificates = g("2024/12", ["tax.png", "immib-uyelik.png", "faaliyet-belgesi.png", "marka-tescil.png"]);
+
+export const homeSectors = [
+  { slug: "construction-materials", title: "Construction Materials", img: `${U}/2024/12/SAHAN-DEMIR.png` },
+  { slug: "agricultural-equipments", title: "Agricultural Equipments", img: `${U}/2024/12/SAHAN-TRAKTOR.png` },
+  { slug: "foodstuffs-consumer-products", title: "Foodstuffs & Consumer Products", img: `${U}/2024/12/Adsiz-tasarim-14.png` },
+  { slug: "home-office-school-furnitures", title: "Home, Office & School Furnitures", img: `${U}/2024/12/Adsiz-tasarim-30.png` },
+  { slug: "tanker-trailer", title: "Tankers and Trailers", img: `${U}/2024/12/SAHAN-TANKER.png` },
+  { slug: "electric-materials", title: "Electric Materials", img: `${U}/2024/12/SAHAN-ELEKTRIK.png` },
+];
+export const partners = ["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
+  const [name, n] = p.split(":");
+  return { name: name ?? "", img: `${U}/2024/12/${n ?? ""}.png` };
+});
+export const values = [
+  { title: "Integrity", img: `${U}/2024/12/Adsiz-tasarim-27.png` },
+  { title: "Transparency", img: `${U}/2024/12/Adsiz-tasarim-28.png` },
+  { title: "Quality", img: `${U}/2024/12/Adsiz-tasarim-29.png` },
+];
+export const aboutImg = `${U}/2024/12/sahanaboutus.png`;
+export const talkImg = `${U}/2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg`;
+export const pageImgs = { about: `${U}/2024/12/sahan-gif.gif`, mission: `${U}/2024/12/missionvision.gif`, difference: `${U}/2024/12/sahangif1.gif`, contact: `${U}/2024/12/import-export-istanbul-company.jpg` };
