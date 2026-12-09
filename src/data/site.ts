@@ -1,4 +1,16 @@
+import heroPortImg from "@/assets/hero-port-istanbul.jpg";
+import logisticsImg from "@/assets/procurement-logistics.jpg";
+import projectsImg from "@/assets/infrastructure-projects.jpg";
+import consultingImg from "@/assets/services-consulting.jpg";
+
 const U = "https://sahanexport.com/wp-content/uploads";
+
+export const editorialPhotos = {
+  heroPort: heroPortImg,
+  logistics: logisticsImg,
+  projects: projectsImg,
+  consulting: consultingImg,
+};
 
 export const company = {
   name: "Sahan Export LLC",

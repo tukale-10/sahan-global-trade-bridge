@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { meta, PageHero } from "@/components/site/Layout";
-import { pageImgs } from "@/data/site";
+import { editorialPhotos, pageImgs } from "@/data/site";
 
 const items = [
   ["Professional", "International trade is all about timing. SAHAN guarantees the most efficient and professional business process with our 13 years of experience in export/import, procurement and supply."],
@@ -13,14 +13,18 @@ export const Route = createFileRoute("/our-difference")({
   head: () => meta("Our Difference", "Professionalism, flexibility, understanding and working directly with factories: what makes Sahan Export different.", pageImgs.difference),
   component: () => (
     <>
-      <PageHero title="Our Difference" subtitle="Professionalism | Flexibility | Understanding | Directly" />
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-2">
-        <img src={pageImgs.difference} alt="Our difference" className="w-full rounded-lg" />
-        <div className="grid gap-5">
-          {items.map(([t, d]) => (
-            <div key={t} className="rounded-lg border-l-4 border-accent bg-secondary p-5">
-              <h2 className="font-display text-xl font-bold text-primary">{t}</h2>
-              <p className="mt-2 text-muted-foreground">{d}</p>
+      <PageHero title="Our Difference" subtitle="Professionalism · Flexibility · Understanding · Directly" image={editorialPhotos.logistics} />
+      <section className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-5">
+          <img src={pageImgs.difference} alt="Our difference" className="w-full rounded-2xl border bg-card shadow-lg" />
+          <img src={editorialPhotos.logistics} alt="Factory-direct supply logistics" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-md" />
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          {items.map(([t, d], i) => (
+            <div key={t} className="rounded-2xl border bg-card p-6 shadow-xs transition hover:border-accent/60 hover:shadow-md">
+              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-accent/15 font-display text-xs font-extrabold text-accent">0{i + 1}</span>
+              <h2 className="mt-4 font-display text-xl font-extrabold text-primary">{t}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
