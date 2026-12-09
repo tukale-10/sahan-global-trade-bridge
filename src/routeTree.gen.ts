@@ -15,6 +15,7 @@ import { Route as BrandsCertificatesRouteImport } from './routes/brands-certific
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as OurDifferenceRouteImport } from './routes/our-difference'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SectorsSlugRouteImport } from './routes/sectors/$slug'
 
@@ -48,6 +49,11 @@ const OurDifferenceRoute = OurDifferenceRouteImport.update({
   path: '/our-difference',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
+  '/services': typeof ServicesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
+  '/services': typeof ServicesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
+  '/services': typeof ServicesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/mission-vision'
     | '/our-difference'
+    | '/services'
     | '/products/$slug'
     | '/sectors/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/mission-vision'
     | '/our-difference'
+    | '/services'
     | '/products/$slug'
     | '/sectors/$slug'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/mission-vision'
     | '/our-difference'
+    | '/services'
     | '/products/$slug'
     | '/sectors/$slug'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   MissionVisionRoute: typeof MissionVisionRoute
   OurDifferenceRoute: typeof OurDifferenceRoute
+  ServicesRoute: typeof ServicesRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   SectorsSlugRoute: typeof SectorsSlugRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurDifferenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   MissionVisionRoute: MissionVisionRoute,
   OurDifferenceRoute: OurDifferenceRoute,
+  ServicesRoute: ServicesRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   SectorsSlugRoute: SectorsSlugRoute,
 }

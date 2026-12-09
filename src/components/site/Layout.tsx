@@ -39,6 +39,7 @@ export function Header() {
           <Link to="/" className={linkCls}>Home</Link>
           <Dropdown label="Corporate" items={corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)} />
           <Dropdown label="Sectors" items={sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)} />
+          <Link to="/services" className={linkCls}>Services</Link>
           <Link to="/contact" className={linkCls}>Contact us</Link>
         </nav>
         <Link to="/contact" className="hidden rounded-md bg-accent px-4 py-2 font-display text-sm font-bold text-accent-foreground hover:opacity-90 lg:inline-block">Have any Questions?</Link>
@@ -51,6 +52,7 @@ export function Header() {
           {corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)}
           <p className="px-3 pt-3 text-xs font-bold uppercase text-muted-foreground">Sectors</p>
           {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)}
+          <Link to="/services" className={itemCls}>Services</Link>
           <Link to="/contact" className={itemCls}>Contact us</Link>
         </nav>
       )}
@@ -82,7 +84,10 @@ export function Footer() {
         </div>
         <div>
           <h3 className="font-display font-bold">Corporate</h3>
-          <ul className="mt-3 space-y-2 text-sm opacity-90">{corporate.map((c) => <li key={c.to}><Link to={c.to} className="hover:text-accent">{c.title}</Link></li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm opacity-90">
+            {corporate.map((c) => <li key={c.to}><Link to={c.to} className="hover:text-accent">{c.title}</Link></li>)}
+            <li><Link to="/services" className="hover:text-accent">Services</Link></li>
+          </ul>
         </div>
         <div>
           <h3 className="font-display font-bold">Sectors</h3>

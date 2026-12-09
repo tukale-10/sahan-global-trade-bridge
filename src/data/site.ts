@@ -211,4 +211,17 @@ export const values = [
 ];
 export const aboutImg = `${U}/2024/12/sahanaboutus.png`;
 export const talkImg = `${U}/2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg`;
-export const pageImgs = { about: `${U}/2024/12/sahan-gif.gif`, mission: `${U}/2024/12/missionvision.gif`, difference: `${U}/2024/12/sahangif1.gif`, contact: `${U}/2024/12/import-export-istanbul-company.jpg` };
+export const pageImgs = { about: `${U}/2024/12/sahan-gif.gif`, mission: `${U}/2024/12/missionvision.gif`, difference: `${U}/2024/12/sahangif1.gif`, contact: `${U}/2024/12/import-export-istanbul-company.jpg`, services: `${U}/2024/12/services-2.png` };
+export const servicesContent = {
+  title: "Our Services",
+  intro:
+    "Sahan provides a range of services to its customers, our services grow in accordance with the market needs and customers 'preferences. Currently, our main services are Import and Export Services, Project and Business Consulting services, Furnishing Hotels, Hospital and Residential projects and Installation and Coordination of small and medium scale factories.",
+  items: [
+    "Export and Import Services",
+    "Procurement, Sourcing and Supply",
+    "Projects and Business Consultancy",
+    "Logistics and Customs Clearance",
+    "Hotel, Restaurant, Cafe “HORECA” Projects completion",
+    "Procurement and Supply of all types of machineries for factories.",
+  ],
+};
