@@ -180,19 +180,38 @@ export function Footer() {
   );
 }
 
-export function PageHero({ title, subtitle, image }: { title: string; subtitle?: string | undefined; image?: string | undefined }) {
+export function PageHero({
+  title,
+  subtitle,
+  image,
+  eyebrow,
+  parent,
+}: {
+  title: string;
+  subtitle?: string | undefined;
+  image?: string | undefined;
+  eyebrow?: string | undefined;
+  parent?: { label: string; to: string } | undefined;
+}) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep text-primary-foreground">
+    <section className="relative isolate overflow-hidden border-b border-primary-foreground/10 bg-navy-deep text-primary-foreground">
       <img src={image ?? editorialPhotos.heroPort} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/80 to-navy-deep/55" />
-      <div className="mx-auto max-w-7xl px-4 py-16 md:py-22">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/85 to-navy-deep/55" />
+      <div className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="flex items-center gap-2 text-xs font-medium text-primary-foreground/70">
           <Link to="/" className="transition hover:text-accent">Home</Link>
+          {parent && (
+            <>
+              <ChevronRight className="size-3.5" />
+              <Link to={parent.to} className="transition hover:text-accent">{parent.label}</Link>
+            </>
+          )}
           <ChevronRight className="size-3.5" />
           <span className="text-accent">{title}</span>
         </div>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-2xl text-base text-primary-foreground/85 md:text-lg">{subtitle}</p>}
+        {eyebrow && <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>}
+        <h1 className={cn("max-w-3xl font-display text-4xl font-extrabold tracking-tight md:text-5xl", eyebrow ? "mt-2" : "mt-4")}>{title}</h1>
+        {subtitle && <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 md:text-lg">{subtitle}</p>}
       </div>
     </section>
   );

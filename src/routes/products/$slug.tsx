@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gallery, meta, PageHero } from "@/components/site/Layout";
 import { products } from "@/data/site";
@@ -21,30 +21,98 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  const related = products.filter((p) => p.slug !== product.slug);
+
   return (
     <>
-      <PageHero title={product.title} subtitle={product.subtitle} image={product.thumb} />
-      <section className="mx-auto max-w-7xl space-y-14 px-4 py-20">
-        <Button asChild variant="outline" size="sm">
-          <Link to="/sectors/$slug" params={{ slug: "construction-materials" }}><ArrowLeft className="mr-1.5 size-4" /> All Construction Materials</Link>
-        </Button>
-        {product.variants.map((v, i) => (
-          <div key={v.title ?? i} className="grid items-start gap-10 rounded-2xl border bg-card p-6 shadow-xs md:grid-cols-2 md:p-8">
-            <div>
-              {v.title && <h2 className="font-display text-2xl font-bold text-primary">{v.title}</h2>}
-              <dl className="mt-4 divide-y overflow-hidden rounded-xl border">
-                {v.specs.map((s, idx) => (
-                  <div key={s.label} className={`grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-4 py-3.5 text-sm sm:grid-cols-2 ${idx % 2 === 0 ? "bg-secondary/40" : "bg-card"}`}>
-                    <dt className="font-display font-bold uppercase tracking-wide text-primary">{s.label}</dt>
-                    <dd className="font-medium text-foreground">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {v.note && <p className="mt-4 rounded-xl bg-accent/10 px-4 py-3 text-sm font-semibold text-accent-foreground">{v.note}</p>}
+      <PageHero
+        eyebrow="Steel Specifications"
+        title={product.title}
+        subtitle={product.subtitle}
+        image={product.thumb}
+        parent={{ label: "Construction Materials", to: "/sectors/construction-materials" }}
+      />
+
+      <section className="mx-auto max-w-7xl space-y-12 px-4 py-16 md:py-20">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6">
+          <Button asChild variant="outline" size="sm" className="font-display font-semibold">
+            <Link to="/sectors/$slug" params={{ slug: "construction-materials" }}>
+              <ArrowLeft className="mr-1.5 size-4" /> All Construction Materials
+            </Link>
+          </Button>
+          <Button asChild size="sm" className="bg-accent font-display font-bold text-accent-foreground hover:bg-accent/90">
+            <Link to="/contact">
+              Request Quote for {product.title} <ArrowRight className="ml-1.5 size-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="space-y-10">
+          {product.variants.map((v, i) => (
+            <div key={v.title ?? i} className="grid items-start gap-10 rounded-3xl border bg-card p-6 shadow-xs md:p-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <div className="flex items-center gap-3">
+                  {product.variants.length > 1 && (
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 font-display text-xs font-extrabold text-accent">
+                      0{i + 1}
+                    </span>
+                  )}
+                  <h2 className="font-display text-2xl font-extrabold text-primary">{v.title ?? "Technical Specifications"}</h2>
+                </div>
+
+                <dl className="mt-5 divide-y overflow-hidden rounded-2xl border">
+                  {v.specs.map((s, idx) => (
+                    <div
+                      key={s.label}
+                      className={`grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-5 py-3.5 text-sm sm:grid-cols-2 ${idx % 2 === 0 ? "bg-secondary/45" : "bg-card"}`}
+                    >
+                      <dt className="font-display text-xs font-extrabold uppercase tracking-wider text-primary">{s.label}</dt>
+                      <dd className="font-semibold text-foreground">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {v.note && (
+                  <p className="mt-4 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold text-primary">
+                    <CheckCircle2 className="size-4 shrink-0 text-accent" />
+                    <span>{v.note}</span>
+                  </p>
+                )}
+              </div>
+
+              <div className="lg:col-span-6">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Product Photos · Click to Zoom</p>
+                <Gallery images={v.gallery} alt={v.title ?? product.title} />
+              </div>
             </div>
-            <Gallery images={v.gallery} alt={v.title ?? product.title} />
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t bg-secondary/50 py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Construction Materials</p>
+          <h2 className="mt-1.5 font-display text-2xl font-extrabold text-primary">More Steel Products</h2>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => (
+              <Link
+                key={p.slug}
+                to="/products/$slug"
+                params={{ slug: p.slug }}
+                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
+              >
+                <div className="flex items-center gap-3 overflow-hidden">
+                  <img src={p.thumb} alt={p.title} loading="lazy" className="size-12 shrink-0 rounded-lg object-cover" />
+                  <div className="min-w-0">
+                    <h3 className="truncate font-display text-sm font-bold text-primary group-hover:text-accent">{p.title}</h3>
+                    <p className="truncate text-xs text-muted-foreground">{p.subtitle}</p>
+                  </div>
+                </div>
+                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition group-hover:text-accent" />
+              </Link>
+            ))}
           </div>
-        ))}
+        </div>
       </section>
     </>
   );

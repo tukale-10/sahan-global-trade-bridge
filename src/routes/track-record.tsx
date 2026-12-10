@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Briefcase, Globe2, Layers, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { meta, PageHero } from "@/components/site/Layout";
 import { editorialPhotos, trackRecord } from "@/data/site";
@@ -18,6 +18,7 @@ function TrackRecordPage() {
   return (
     <>
       <PageHero
+        eyebrow="Proven Delivery"
         title="Track Record"
         subtitle="Completed Supply Contracts & Delivered Projects Across East Africa"
         image={editorialPhotos.projects}
@@ -25,17 +26,26 @@ function TrackRecordPage() {
 
       <section className="border-b bg-secondary/50">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-3">
-          <div>
-            <p className="font-display text-3xl font-extrabold text-primary">{String(trackRecord.length).padStart(2, "0")}</p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Projects delivered</p>
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent"><Briefcase className="size-5" /></span>
+            <div>
+              <p className="font-display text-2xl font-extrabold text-primary">{String(trackRecord.length).padStart(2, "0")} Completed</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Major Projects Delivered</p>
+            </div>
           </div>
-          <div>
-            <p className="font-display text-3xl font-extrabold text-primary">Somalia &amp; Ethiopia</p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Markets served</p>
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Globe2 className="size-5" /></span>
+            <div>
+              <p className="font-display text-2xl font-extrabold text-primary">Somalia &amp; Ethiopia</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Markets Served</p>
+            </div>
           </div>
-          <div>
-            <p className="font-display text-3xl font-extrabold text-primary">Water · Energy · Industry</p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Sectors covered</p>
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Layers className="size-5" /></span>
+            <div>
+              <p className="font-display text-2xl font-extrabold text-primary">Water · Energy · Industry</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Sectors Covered</p>
+            </div>
           </div>
         </div>
       </section>
