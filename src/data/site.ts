@@ -2,6 +2,12 @@ import heroPortImg from "@/assets/hero-port-istanbul.jpg";
 import logisticsImg from "@/assets/procurement-logistics.jpg";
 import projectsImg from "@/assets/infrastructure-projects.jpg";
 import consultingImg from "@/assets/services-consulting.jpg";
+import telecomTowerImg from "@/assets/telecom-tower.jpg";
+import waterPumpingImg from "@/assets/water-pipeline.jpg";
+import airportFuelImg from "@/assets/fuel-storage-tanks.jpg";
+import furnitureFactoryImg from "@/assets/furniture-factory.jpg";
+import waterBottlingImg from "@/assets/water-bottling-plant.jpg";
+import stadiumTurfImg from "@/assets/stadium-turf.jpg";
 
 const U = "https://sahanexport.com/wp-content/uploads";
 
@@ -10,6 +16,12 @@ export const editorialPhotos = {
   logistics: logisticsImg,
   projects: projectsImg,
   consulting: consultingImg,
+  telecomTower: telecomTowerImg,
+  waterPumping: waterPumpingImg,
+  airportFuel: airportFuelImg,
+  furnitureFactory: furnitureFactoryImg,
+  waterBottling: waterBottlingImg,
+  stadiumTurf: stadiumTurfImg,
 };
 
 export const company = {
@@ -238,15 +250,29 @@ export const servicesContent = {
   ],
 };
 
-export const finishedProjects = [
+export type TrackRecordItem = {
+  title: string;
+  location: string;
+  category: string;
+  photo: keyof typeof editorialPhotos;
+  details: string[];
+};
+
+export const trackRecord: TrackRecordItem[] = [
   {
     title: "Golis Tower Furnishing – Bosaso",
+    location: "Bosaso, Somalia",
+    category: "Telecommunications",
+    photo: "telecomTower",
     details: [
       "Golis is a leading telecommunication company in north east Somalia region known Puntland. We supplied to Golis from A to Z equipment required by its Tower which is built in Bossaso Somalia. Also, we worked with Golis in the installation of antenna towers.",
     ],
   },
   {
-    title: "Somali Regional Water Supply Project- Somali regional state of Ethiopia",
+    title: "Somali Regional Water Supply Project – Somali Regional State of Ethiopia",
+    location: "Jijiga, Ethiopia",
+    category: "Water Infrastructure",
+    photo: "waterPumping",
     details: [
       "This was a government project which we have supplied all the necessary materials of the project including GRP pipes, water pumps, fittings, electrical materials and accessories in 2014.",
       "Somali Regional Water Resource Development Bureau Jijiga",
@@ -254,30 +280,45 @@ export const finishedProjects = [
   },
   {
     title: "Furat Water Factory – Gaalkacyo",
+    location: "Gaalkacyo, Somalia",
+    category: "Water Production",
+    photo: "waterBottling",
     details: [
       "The factory delivers potable water to Galkayo residents; thus, it is the lifeline of thousands of people. In the early stages of the establishment, we had the role of the coordination and the management of the factory installation.",
     ],
   },
   {
     title: "Daryeel İndustries Furniture Factory – Hargeisa",
+    location: "Hargeisa, Somalia",
+    category: "Industrial Consultancy",
+    photo: "furnitureFactory",
     details: [
       "Daryeel is medium sized company that produces home furniture and exports its products to across Somalia. We are enormously proud to be consulted in the development stage until we are given the responsibility of the factory installation.",
     ],
   },
   {
-    title: "Bosaso AirPort Jet Fueling project",
+    title: "Bosaso Airport Jet Fueling Project",
+    location: "Bosaso, Somalia",
+    category: "Aviation Fueling",
+    photo: "airportFuel",
     details: [
       "We are given the project of operationalization the fueling department in the Bosaso Airport, we supplied to the department the required equipment and the man power. The project was successfully completed.",
     ],
   },
   {
-    title: "Kismaayo Stadium Green Rogue project",
+    title: "Kismaayo Stadium Green Rogue Project",
+    location: "Kismaayo, Somalia",
+    category: "Stadium Landscaping",
+    photo: "stadiumTurf",
     details: [
       "After we contested among other firms, we are entrusted in supplying the Green Rogue to the Kismayo Stadium.",
     ],
   },
   {
-    title: "Submersible Water pump and Generator tender",
+    title: "Submersible Water Pump and Generator Tender",
+    location: "East Africa",
+    category: "Supply Tender",
+    photo: "logistics",
     details: ["Submersible Water pumps and Generators tender"],
   },
 ];

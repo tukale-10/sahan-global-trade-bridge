@@ -55,7 +55,7 @@ export function Header() {
           <Dropdown label="Corporate" items={corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)} />
           <Dropdown label="Sectors" items={sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)} />
           <Link to="/services" className={linkCls}>Services</Link>
-          <Dropdown label="Case Studies" items={[<Link key="finished-projects" to="/finished-projects" className={itemCls}>Finished Projects</Link>]} />
+          <Link to="/track-record" className={linkCls}>Track Record</Link>
           <Link to="/contact" className={linkCls}>Contact us</Link>
         </nav>
         <div className="flex items-center gap-3">
@@ -80,7 +80,7 @@ export function Header() {
                 {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)}
                 <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</p>
                 <Link to="/services" className={itemCls}>Services</Link>
-                <Link to="/finished-projects" className={itemCls}>Finished Projects</Link>
+                <Link to="/track-record" className={itemCls}>Track Record</Link>
                 <Link to="/contact" className={itemCls}>Contact us</Link>
               </nav>
             </SheetContent>
@@ -132,7 +132,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             {corporate.map((c) => <li key={c.to}><Link to={c.to} className="hover:text-accent">{c.title}</Link></li>)}
             <li><Link to="/services" className="hover:text-accent">Services</Link></li>
-            <li><Link to="/finished-projects" className="hover:text-accent">Finished Projects</Link></li>
+            <li><Link to="/track-record" className="hover:text-accent">Track Record</Link></li>
           </ul>
         </div>
         <div>

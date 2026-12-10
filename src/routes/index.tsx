@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { aboutImg, corporate, editorialPhotos, finishedProjects, heroImage, homeSectors, partners, talkImg, values } from "@/data/site";
+import { aboutImg, corporate, editorialPhotos, heroImage, homeSectors, partners, talkImg, trackRecord, values } from "@/data/site";
 import { meta } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/")({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const featuredProjects = finishedProjects.slice(0, 3);
+  const featuredProjects = trackRecord.slice(0, 3);
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep text-primary-foreground">
@@ -31,7 +31,7 @@ function Index() {
               <Link to="/contact">Contact Us <ArrowRight className="ml-1.5 size-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 bg-primary-foreground/10 px-7 font-display text-base font-semibold text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/20 hover:text-primary-foreground">
-              <Link to="/finished-projects">View Track Record</Link>
+              <Link to="/track-record">View Track Record</Link>
             </Button>
           </div>
           <div className="mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-primary-foreground/15 pt-7 sm:gap-6">
@@ -120,11 +120,11 @@ function Index() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Proven Track Record</p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">Finished Projects</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Completed Work</p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">Track Record</h2>
             </div>
             <Button asChild className="bg-accent font-display font-bold text-accent-foreground hover:bg-accent/90">
-              <Link to="/finished-projects">All 7 Completed Projects <ArrowRight className="ml-1.5 size-4" /></Link>
+              <Link to="/track-record">All 7 Completed Projects <ArrowRight className="ml-1.5 size-4" /></Link>
             </Button>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">

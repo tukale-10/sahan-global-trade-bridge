@@ -44,7 +44,7 @@ function ServicesPage() {
               <Link to="/contact">Request a Quote <ArrowRight className="ml-1.5 size-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="font-display font-semibold">
-              <Link to="/finished-projects">See Finished Projects</Link>
+              <Link to="/track-record">See Track Record</Link>
             </Button>
           </div>
         </div>

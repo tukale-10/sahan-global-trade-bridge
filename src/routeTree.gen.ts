@@ -13,10 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BrandsCertificatesRouteImport } from './routes/brands-certificates'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as FinishedProjectsRouteImport } from './routes/finished-projects'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
 import { Route as OurDifferenceRouteImport } from './routes/our-difference'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TrackRecordRouteImport } from './routes/track-record'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SectorsSlugRouteImport } from './routes/sectors/$slug'
 
@@ -40,11 +40,6 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FinishedProjectsRoute = FinishedProjectsRouteImport.update({
-  id: '/finished-projects',
-  path: '/finished-projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MissionVisionRoute = MissionVisionRouteImport.update({
   id: '/mission-vision',
   path: '/mission-vision',
@@ -58,6 +53,11 @@ const OurDifferenceRoute = OurDifferenceRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRecordRoute = TrackRecordRouteImport.update({
+  id: '/track-record',
+  path: '/track-record',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
@@ -76,10 +76,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
-  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
+  '/track-record': typeof TrackRecordRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -88,10 +88,10 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
-  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
+  '/track-record': typeof TrackRecordRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -101,10 +101,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
-  '/finished-projects': typeof FinishedProjectsRoute
   '/mission-vision': typeof MissionVisionRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
+  '/track-record': typeof TrackRecordRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
 }
@@ -115,10 +115,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
-    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
+    | '/track-record'
     | '/products/$slug'
     | '/sectors/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -127,10 +127,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
-    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
+    | '/track-record'
     | '/products/$slug'
     | '/sectors/$slug'
   id:
@@ -139,10 +139,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/brands-certificates'
     | '/contact'
-    | '/finished-projects'
     | '/mission-vision'
     | '/our-difference'
     | '/services'
+    | '/track-record'
     | '/products/$slug'
     | '/sectors/$slug'
   fileRoutesById: FileRoutesById
@@ -152,10 +152,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BrandsCertificatesRoute: typeof BrandsCertificatesRoute
   ContactRoute: typeof ContactRoute
-  FinishedProjectsRoute: typeof FinishedProjectsRoute
   MissionVisionRoute: typeof MissionVisionRoute
   OurDifferenceRoute: typeof OurDifferenceRoute
   ServicesRoute: typeof ServicesRoute
+  TrackRecordRoute: typeof TrackRecordRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   SectorsSlugRoute: typeof SectorsSlugRoute
 }
@@ -190,13 +190,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/finished-projects': {
-      id: '/finished-projects'
-      path: '/finished-projects'
-      fullPath: '/finished-projects'
-      preLoaderRoute: typeof FinishedProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/mission-vision': {
       id: '/mission-vision'
       path: '/mission-vision'
@@ -216,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track-record': {
+      id: '/track-record'
+      path: '/track-record'
+      fullPath: '/track-record'
+      preLoaderRoute: typeof TrackRecordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$slug': {
@@ -240,10 +240,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BrandsCertificatesRoute: BrandsCertificatesRoute,
   ContactRoute: ContactRoute,
-  FinishedProjectsRoute: FinishedProjectsRoute,
   MissionVisionRoute: MissionVisionRoute,
   OurDifferenceRoute: OurDifferenceRoute,
   ServicesRoute: ServicesRoute,
+  TrackRecordRoute: TrackRecordRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   SectorsSlugRoute: SectorsSlugRoute,
 }
