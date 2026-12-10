@@ -1,27 +1,27 @@
-import heroPortImg from "@/assets/hero-port-istanbul.jpg";
-import logisticsImg from "@/assets/procurement-logistics.jpg";
-import projectsImg from "@/assets/infrastructure-projects.jpg";
-import consultingImg from "@/assets/services-consulting.jpg";
-import telecomTowerImg from "@/assets/telecom-tower.jpg";
-import waterPumpingImg from "@/assets/water-pipeline.jpg";
-import airportFuelImg from "@/assets/fuel-storage-tanks.jpg";
-import furnitureFactoryImg from "@/assets/furniture-factory.jpg";
-import waterBottlingImg from "@/assets/water-bottling-plant.jpg";
-import stadiumTurfImg from "@/assets/stadium-turf.jpg";
+import heroPortAsset from "@/assets/port-terminal.jpg.asset.json";
+import logisticsAsset from "@/assets/steel-warehouse.jpg.asset.json";
+import projectsAsset from "@/assets/power-generator.jpg.asset.json";
+import consultingAsset from "@/assets/boardroom-consulting.jpg.asset.json";
+import telecomTowerAsset from "@/assets/corporate-office-lobby.jpg.asset.json";
+import waterPumpingAsset from "@/assets/water-treatment.jpg.asset.json";
+import airportFuelAsset from "@/assets/fuel-storage-tanks.jpg.asset.json";
+import furnitureFactoryAsset from "@/assets/furniture-workshop.jpg.asset.json";
+import waterBottlingAsset from "@/assets/water-bottling-line.jpg.asset.json";
+import stadiumTurfAsset from "@/assets/stadium-pitch.jpg.asset.json";
 
 const U = "https://sahanexport.com/wp-content/uploads";
 
 export const editorialPhotos = {
-  heroPort: heroPortImg,
-  logistics: logisticsImg,
-  projects: projectsImg,
-  consulting: consultingImg,
-  telecomTower: telecomTowerImg,
-  waterPumping: waterPumpingImg,
-  airportFuel: airportFuelImg,
-  furnitureFactory: furnitureFactoryImg,
-  waterBottling: waterBottlingImg,
-  stadiumTurf: stadiumTurfImg,
+  heroPort: heroPortAsset.url,
+  logistics: logisticsAsset.url,
+  projects: projectsAsset.url,
+  consulting: consultingAsset.url,
+  telecomTower: telecomTowerAsset.url,
+  waterPumping: waterPumpingAsset.url,
+  airportFuel: airportFuelAsset.url,
+  furnitureFactory: furnitureFactoryAsset.url,
+  waterBottling: waterBottlingAsset.url,
+  stadiumTurf: stadiumTurfAsset.url,
 };
 
 export const company = {
