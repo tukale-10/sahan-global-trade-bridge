@@ -60,10 +60,10 @@ export const staff = [
 ];
 
 export const corporate = [
-  { to: "/about", title: "About Us", img: `${U}/2024/12/Adsiz-tasarim-2-3.png` },
-  { to: "/mission-vision", title: "Mission & Vision", img: `${U}/2024/12/Adsiz-tasarim-3-1.png` },
-  { to: "/our-difference", title: "Our Difference", img: `${U}/2024/12/Adsiz-tasarim-4-1.png` },
-  { to: "/brands-certificates", title: "Our Brands & Certificates", img: `${U}/2024/12/Adsiz-tasarim-5-1.png` },
+  { to: "/about", title: "About Us", summary: "Istanbul-based export & supply company founded in 2012.", img: `${U}/2024/12/Adsiz-tasarim-2-3.png` },
+  { to: "/mission-vision", title: "Mission & Vision", summary: "Win-to-win trade built on reliability and market insight.", img: `${U}/2024/12/Adsiz-tasarim-3-1.png` },
+  { to: "/our-difference", title: "Our Difference", summary: "Factory-direct sourcing, flexibility, and end-to-end care.", img: `${U}/2024/12/Adsiz-tasarim-4-1.png` },
+  { to: "/brands-certificates", title: "Our Brands & Certificates", summary: "Turkish tax, İMMİB membership, and trademark records.", img: `${U}/2024/12/Adsiz-tasarim-5-1.png` },
 ] as const;
 
 export type Block = { heading?: string; items?: string[]; text?: string };
@@ -217,22 +217,36 @@ export const products: Product[] = [
 export const certificates = g("2024/12", ["tax.png", "immib-uyelik.png", "faaliyet-belgesi.png", "marka-tescil.png"]);
 
 export const homeSectors = [
-  { slug: "construction-materials", title: "Construction Materials", img: `${U}/2024/12/SAHAN-DEMIR.png` },
-  { slug: "agricultural-equipments", title: "Agricultural Equipments", img: `${U}/2024/12/SAHAN-TRAKTOR.png` },
-  { slug: "foodstuffs-consumer-products", title: "Foodstuffs & Consumer Products", img: `${U}/2024/12/Adsiz-tasarim-14.png` },
-  { slug: "home-office-school-furnitures", title: "Home, Office & School Furnitures", img: `${U}/2024/12/Adsiz-tasarim-30.png` },
-  { slug: "tanker-trailer", title: "Tankers and Trailers", img: `${U}/2024/12/SAHAN-TANKER.png` },
-  { slug: "electric-materials", title: "Electric Materials", img: `${U}/2024/12/SAHAN-ELEKTRIK.png` },
+  { slug: "construction-materials", title: "Construction Materials", summary: "Rebar, flat steel, plates, angles, bars & structural tubes.", img: `${U}/2024/12/SAHAN-DEMIR.png` },
+  { slug: "agricultural-equipments", title: "Agricultural Equipments", summary: "Farm machinery, greenhouses & complete irrigation systems.", img: `${U}/2024/12/SAHAN-TRAKTOR.png` },
+  { slug: "foodstuffs-consumer-products", title: "Foodstuffs & Consumer Products", summary: "Bulk staple foods, beverages & household consumer goods.", img: `${U}/2024/12/Adsiz-tasarim-14.png` },
+  { slug: "home-office-school-furnitures", title: "Home, Office & School Furnitures", summary: "Turnkey furnishing for residential, commercial & school spaces.", img: `${U}/2024/12/Adsiz-tasarim-30.png` },
+  { slug: "tanker-trailer", title: "Tankers and Trailers", summary: "Fuel, LPG & water tankers plus heavy-duty semi-trailers.", img: `${U}/2024/12/SAHAN-TANKER.png` },
+  { slug: "electric-materials", title: "Electric Materials", summary: "Cables, switchgear, transformers & project power equipment.", img: `${U}/2024/12/SAHAN-ELEKTRIK.png` },
 ];
 export const partners = ["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
   const [name, n] = p.split(":");
   return { name: name ?? "", img: `${U}/2024/12/${n ?? ""}.png` };
 });
 export const values = [
-  { title: "Integrity", img: `${U}/2024/12/Adsiz-tasarim-27.png` },
-  { title: "Transparency", img: `${U}/2024/12/Adsiz-tasarim-28.png` },
-  { title: "Quality", img: `${U}/2024/12/Adsiz-tasarim-29.png` },
+  { title: "Integrity", summary: "Honest commitments on every contract and tender.", img: `${U}/2024/12/Adsiz-tasarim-27.png` },
+  { title: "Transparency", summary: "Clear pricing, documentation, and shipment updates.", img: `${U}/2024/12/Adsiz-tasarim-28.png` },
+  { title: "Quality", summary: "Verified Turkish manufacturers and strict inspection.", img: `${U}/2024/12/Adsiz-tasarim-29.png` },
 ];
+
+export const differencePillars = [
+  { title: "Professional", description: "International trade is all about timing. SAHAN guarantees an efficient, professional process backed by 14+ years of export and procurement experience." },
+  { title: "Flexibility", description: "Strong relationships with Turkish suppliers and freight forwarders give you more sourcing options and better commercial terms." },
+  { title: "Understanding", description: "We build long-term partnerships — supporting you before, during, and well after delivery because we understand your market." },
+  { title: "Directly", description: "We work directly as part of the factory network to protect your margin, so working with Sahan means working directly with the source." },
+] as const;
+
+export const processSteps = [
+  { step: "01", title: "Factory-Direct Sourcing", description: "We match your specifications directly with vetted Turkish manufacturers for optimal pricing and capacity." },
+  { step: "02", title: "Tendering & Quality Control", description: "Full technical documentation, bid preparation, and pre-shipment inspection before anything leaves the plant." },
+  { step: "03", title: "Customs & Export Clearance", description: "Our Istanbul operations desk handles export licensing, certificates of origin, and customs formalities." },
+  { step: "04", title: "Global Maritime Delivery", description: "Coordinated sea, air, and overland freight right to your destination port or project site." },
+] as const;
 export const aboutImg = `${U}/2024/12/sahanaboutus.png`;
 export const talkImg = `${U}/2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg`;
 export const pageImgs = { about: `${U}/2024/12/sahan-gif.gif`, mission: `${U}/2024/12/missionvision.gif`, difference: `${U}/2024/12/sahangif1.gif`, contact: `${U}/2024/12/import-export-istanbul-company.jpg`, services: `${U}/2024/12/services-2.png` };

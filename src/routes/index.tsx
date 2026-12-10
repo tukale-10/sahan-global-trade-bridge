@@ -1,8 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Building2,
+  Compass,
+  Eye,
+  Handshake,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { aboutImg, corporate, editorialPhotos, heroImage, homeSectors, partners, talkImg, trackRecord, values } from "@/data/site";
+import { CoreServicesSection, ProcessSection, StartInquirySection, WhySahanSection } from "@/components/site/HomeSections";
+import { aboutImg, corporate, editorialPhotos, heroImage, homeSectors, partners, trackRecord, values } from "@/data/site";
 import { meta } from "@/components/site/Layout";
+
+const corporateIcons = [Building2, Compass, Sparkles, Award] as const;
+const valueIcons = [Handshake, Eye, ShieldCheck] as const;
 
 export const Route = createFileRoute("/")({
   head: () => meta("Export and Procurement Consultants", "Sahan Export has over 14 years of experience delivering critical supplies to developing nations. Experts in tendering and supply contracts worldwide.", heroImage),
@@ -35,24 +51,34 @@ function Index() {
             </Button>
           </div>
           <div className="mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-primary-foreground/15 pt-7 sm:gap-6">
-            <div><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">14+ Yrs</p><p className="mt-1 text-xs text-primary-foreground/75">Global Trade Experience</p></div>
-            <div><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">60,000 t</p><p className="mt-1 text-xs text-primary-foreground/75">Annual Export Capacity</p></div>
-            <div><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">6 Sectors</p><p className="mt-1 text-xs text-primary-foreground/75">End-to-End Supply Chain</p></div>
+            <div><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">14+ Yrs</p><p className="mt-1 text-xs leading-snug text-primary-foreground/80">Global Trade Experience</p></div>
+            <div className="border-l border-primary-foreground/15 pl-4 sm:pl-6"><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">60,000 t</p><p className="mt-1 text-xs leading-snug text-primary-foreground/80">Annual Export Capacity</p></div>
+            <div className="border-l border-primary-foreground/15 pl-4 sm:pl-6"><p className="whitespace-nowrap font-display text-xl font-extrabold text-accent sm:text-2xl md:text-3xl">6 Sectors</p><p className="mt-1 text-xs leading-snug text-primary-foreground/80">End-to-End Supply Chain</p></div>
           </div>
         </div>
       </section>
 
-      <section className="relative z-10 mx-auto -mt-14 grid max-w-7xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
-        {corporate.map((c) => (
-          <Link key={c.to} to={c.to} className="group flex flex-col items-start rounded-2xl border bg-card p-6 shadow-md transition duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl">
-            <div className="flex w-full items-center justify-between">
-              <img src={c.img} alt="" className="h-12 w-12 object-contain" />
-              <ArrowUpRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-            </div>
-            <h3 className="mt-4 font-display text-base font-bold text-primary md:text-lg">{c.title}</h3>
-            <span className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-accent">Know More</span>
-          </Link>
-        ))}
+      <section className="relative z-10 mx-auto -mt-14 grid max-w-7xl gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4">
+        {corporate.map((c, idx) => {
+          const Icon = corporateIcons[idx] ?? Building2;
+          return (
+            <Link key={c.to} to={c.to} className="group flex flex-col justify-between rounded-2xl border bg-card p-6 shadow-md transition duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/8 text-primary transition group-hover:bg-accent group-hover:text-accent-foreground">
+                    <Icon className="size-5" />
+                  </span>
+                  <ArrowUpRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold text-primary">{c.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.summary}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-accent">
+                Know More <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          );
+        })}
       </section>
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 lg:grid-cols-2">
@@ -66,6 +92,11 @@ function Index() {
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary md:text-4xl">Who we are?</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">SAHAN Export LLC was founded in 23/08/2012, registered under the Turkish commercial registry No. 831553, and tax No. 7390498550, which is based at Istanbul TURKEY.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">SAHAN is an export/import, procurement and supply company with professional sourcing, consulting and logistic capabilities, delivering a complete single source procurement and export solutions to its customers worldwide.</p>
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border bg-secondary/50 p-4">
+            <div><p className="font-display text-lg font-extrabold text-primary">2012</p><p className="text-xs text-muted-foreground">Founded</p></div>
+            <div className="border-l pl-3"><p className="font-display text-lg font-extrabold text-primary">831553</p><p className="text-xs text-muted-foreground">Registry No.</p></div>
+            <div className="border-l pl-3"><p className="font-display text-lg font-extrabold text-primary">Istanbul</p><p className="text-xs text-muted-foreground">Headquarters</p></div>
+          </div>
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <Button asChild size="lg" className="font-display font-bold">
               <Link to="/about">About More <ArrowRight className="ml-1.5 size-4" /></Link>
@@ -75,35 +106,52 @@ function Index() {
             </a>
           </div>
           <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Our Company Values</h3>
-          <div className="mt-3.5 grid grid-cols-3 gap-3.5">
-            {values.map((v) => (
-              <div key={v.title} className="rounded-xl border bg-secondary/70 p-4 text-center">
-                <img src={v.img} alt="" loading="lazy" className="mx-auto h-11 w-11 object-contain" />
-                <p className="mt-2 font-display text-sm font-bold text-primary">{v.title}</p>
-              </div>
-            ))}
+          <div className="mt-3.5 grid gap-3.5 sm:grid-cols-3">
+            {values.map((v, i) => {
+              const Icon = valueIcons[i] ?? ShieldCheck;
+              return (
+                <div key={v.title} className="rounded-xl border bg-card p-4 shadow-xs">
+                  <span className="inline-flex size-9 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                    <Icon className="size-4" />
+                  </span>
+                  <p className="mt-3 font-display text-sm font-bold text-primary">{v.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{v.summary}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      <CoreServicesSection />
+
       <section className="bg-secondary/70 py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
+            <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Core Industries</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary md:text-4xl">Key Sectors</h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                Six specialized supply verticals backed by direct partnerships with leading Turkish manufacturers.
+              </p>
             </div>
             <Button asChild variant="outline" className="font-display font-semibold">
               <Link to="/services">Explore Our Services <ArrowRight className="ml-1.5 size-4" /></Link>
             </Button>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {homeSectors.map((s) => (
+            {homeSectors.map((s, idx) => (
               <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className="group relative overflow-hidden rounded-2xl border bg-navy-deep shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <img src={s.img} alt={s.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/45 to-navy-deep/10" />
+                <span className="absolute left-5 top-5 rounded-full bg-navy-deep/75 px-3 py-1 font-display text-xs font-bold tracking-wider text-accent backdrop-blur-sm">
+                  0{idx + 1}
+                </span>
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-primary-foreground">
-                  <h3 className="font-display text-xl font-bold leading-snug">{s.title}</h3>
+                  <div>
+                    <h3 className="font-display text-xl font-bold leading-snug">{s.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-primary-foreground/80">{s.summary}</p>
+                  </div>
                   <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground transition group-hover:scale-110">
                     <ArrowUpRight className="size-4" />
                   </span>
@@ -114,14 +162,19 @@ function Index() {
         </div>
       </section>
 
+      <ProcessSection />
+
       <section className="relative isolate overflow-hidden bg-navy-deep py-24 text-primary-foreground">
         <img src={editorialPhotos.projects} alt="Completed international infrastructure projects" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/90 via-navy-deep/85 to-navy-deep" />
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
+            <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Completed Work</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight md:text-4xl">Track Record</h2>
+              <p className="mt-3 text-base leading-relaxed text-primary-foreground/75">
+                Selected public and private supply contracts delivered across Somalia and Ethiopia.
+              </p>
             </div>
             <Button asChild className="bg-accent font-display font-bold text-accent-foreground hover:bg-accent/90">
               <Link to="/track-record">All 7 Completed Projects <ArrowRight className="ml-1.5 size-4" /></Link>
@@ -129,41 +182,58 @@ function Index() {
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {featuredProjects.map((proj) => (
-              <div key={proj.title} className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 backdrop-blur-sm">
-                <CheckCircle2 className="size-6 text-accent" />
-                <h3 className="mt-4 font-display text-lg font-bold">{proj.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/75">{proj.details[0]}</p>
+              <Link
+                key={proj.title}
+                to="/track-record"
+                className="group overflow-hidden rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={editorialPhotos[proj.photo]}
+                    alt={proj.title}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-navy-deep/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent backdrop-blur-sm">
+                    {proj.category}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-primary-foreground/70">
+                    <MapPin className="size-3.5 text-accent" />
+                    {proj.location}
+                  </p>
+                  <h3 className="mt-2.5 font-display text-lg font-bold leading-snug group-hover:text-accent">{proj.title}</h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-primary-foreground/75">{proj.details[0]}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <WhySahanSection />
+
+      <section className="overflow-hidden border-b py-20">
+        <div className="mx-auto max-w-7xl px-4 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Trusted Relationships</p>
+          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary md:text-4xl">Our Partners</h2>
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-muted-foreground">
+            Long-standing commercial relationships with banks, telecom operators, utilities, and industrial groups.
+          </p>
+        </div>
+        <div className="mask-fade-x relative mt-10 overflow-hidden">
+          <div className="flex w-max animate-marquee items-center gap-6 px-6">
+            {[...partners, ...partners].map((p, idx) => (
+              <div key={`${p.name}-${idx}`} className="flex h-22 w-44 shrink-0 items-center justify-center rounded-2xl border bg-card p-4 shadow-xs">
+                <img src={p.img} alt={p.name} loading="lazy" className="max-h-14 w-auto object-contain" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="overflow-hidden border-b py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Trusted Relationships</p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary md:text-4xl">Our Partners</h2>
-        </div>
-        <div className="mt-10 flex w-max animate-marquee items-center gap-12 px-6">
-          {[...partners, ...partners].map((p, idx) => (
-            <div key={`${p.name}-${idx}`} className="flex h-20 w-36 shrink-0 items-center justify-center rounded-xl border bg-card p-3 shadow-xs">
-              <img src={p.img} alt={p.name} loading="lazy" className="max-h-14 w-auto object-contain" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:grid-cols-2">
-        <img src={talkImg} alt="Import export operations" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Start Your Order</p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-primary">Convinced?</h2>
-          <p className="mt-3 text-lg text-muted-foreground">Well, let’s have a talk then.</p>
-          <Button asChild size="lg" className="mt-7 bg-accent px-8 font-display font-bold text-accent-foreground shadow-md hover:bg-accent/90">
-            <Link to="/contact">Contact Us <ArrowRight className="ml-1.5 size-4" /></Link>
-          </Button>
-        </div>
-      </section>
+      <StartInquirySection />
     </>
   );
 }

@@ -1,30 +1,37 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ChevronDown, ChevronRight, Facebook, Linkedin, Mail, MapPin, Menu, Phone, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { company, corporate, editorialPhotos, sectors } from "@/data/site";
+import { company, corporate, editorialPhotos, homeSectors, sectors } from "@/data/site";
 import { LightboxGallery } from "@/components/site/LightboxGallery";
+import { cn } from "@/lib/utils";
 
-const linkCls = "text-sm font-semibold text-foreground/85 hover:text-primary transition-colors";
+const linkCls = "relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-primary";
+const activeLinkCls = "text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent";
 
-function Dropdown({ label, items }: { label: string; items: ReactNode[] }) {
+function Dropdown({ label, active, items }: { label: string; active: boolean; items: ReactNode[] }) {
   return (
     <div className="group relative">
-      <button type="button" className={`${linkCls} flex items-center gap-1 py-2`}>
+      <button type="button" className={cn(linkCls, "flex items-center gap-1", active && activeLinkCls)}>
         {label} <ChevronDown className="size-3.5 opacity-70 transition-transform group-hover:rotate-180" />
       </button>
-      <div className="invisible absolute left-0 top-full z-50 min-w-64 translate-y-1 rounded-xl border bg-background/98 p-2 opacity-0 shadow-xl backdrop-blur-md transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <div className="invisible absolute left-0 top-full z-50 w-80 translate-y-1 rounded-2xl border bg-background/98 p-2.5 opacity-0 shadow-xl backdrop-blur-md transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
         {items}
       </div>
     </div>
   );
 }
 
-const itemCls = "block rounded-lg px-3.5 py-2.5 text-sm font-medium text-foreground/85 transition hover:bg-secondary hover:text-primary";
+const itemCls = "block rounded-xl px-3.5 py-2.5 transition hover:bg-secondary";
+const mobileItemCls = "block rounded-lg px-3.5 py-2.5 text-sm font-medium text-foreground/85 transition hover:bg-secondary hover:text-primary";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isCorporate = corporate.some((c) => pathname === c.to);
+  const isSector = pathname.startsWith("/sectors/") || pathname.startsWith("/products/");
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="bg-navy-deep text-primary-foreground/85">
@@ -51,12 +58,30 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="shrink-0"><img src={company.logo} alt="Sahan Export" className="h-11 w-auto md:h-13" /></Link>
         <nav className="hidden items-center gap-7 lg:flex">
-          <Link to="/" className={linkCls}>Home</Link>
-          <Dropdown label="Corporate" items={corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)} />
-          <Dropdown label="Sectors" items={sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)} />
-          <Link to="/services" className={linkCls}>Services</Link>
-          <Link to="/track-record" className={linkCls}>Track Record</Link>
-          <Link to="/contact" className={linkCls}>Contact us</Link>
+          <Link to="/" className={cn(linkCls, pathname === "/" && activeLinkCls)}>Home</Link>
+          <Dropdown
+            label="Corporate"
+            active={isCorporate}
+            items={corporate.map((c) => (
+              <Link key={c.to} to={c.to} className={cn(itemCls, pathname === c.to && "bg-secondary")}>
+                <span className="block text-sm font-semibold text-primary">{c.title}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{c.summary}</span>
+              </Link>
+            ))}
+          />
+          <Dropdown
+            label="Sectors"
+            active={isSector}
+            items={homeSectors.map((s) => (
+              <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={cn(itemCls, pathname === `/sectors/${s.slug}` && "bg-secondary")}>
+                <span className="block text-sm font-semibold text-primary">{s.title}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{s.summary}</span>
+              </Link>
+            ))}
+          />
+          <Link to="/services" className={cn(linkCls, pathname === "/services" && activeLinkCls)}>Services</Link>
+          <Link to="/track-record" className={cn(linkCls, pathname === "/track-record" && activeLinkCls)}>Track Record</Link>
+          <Link to="/contact" className={cn(linkCls, pathname === "/contact" && activeLinkCls)}>Contact us</Link>
         </nav>
         <div className="flex items-center gap-3">
           <Button asChild className="hidden bg-accent font-display font-bold text-accent-foreground shadow-sm hover:bg-accent/90 lg:inline-flex">
@@ -73,16 +98,20 @@ export function Header() {
                 <SheetTitle><img src={company.logo} alt="Sahan Export" className="h-10 w-auto" /></SheetTitle>
               </SheetHeader>
               <nav className="mt-4 flex flex-col gap-1" onClick={() => setOpen(false)}>
-                <Link to="/" className={itemCls}>Home</Link>
+                <Link to="/" className={mobileItemCls}>Home</Link>
                 <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Corporate</p>
-                {corporate.map((c) => <Link key={c.to} to={c.to} className={itemCls}>{c.title}</Link>)}
+                {corporate.map((c) => <Link key={c.to} to={c.to} className={mobileItemCls}>{c.title}</Link>)}
                 <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Sectors</p>
-                {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={itemCls}>{s.title}</Link>)}
+                {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={mobileItemCls}>{s.title}</Link>)}
                 <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</p>
-                <Link to="/services" className={itemCls}>Services</Link>
-                <Link to="/track-record" className={itemCls}>Track Record</Link>
-                <Link to="/contact" className={itemCls}>Contact us</Link>
+                <Link to="/services" className={mobileItemCls}>Services</Link>
+                <Link to="/track-record" className={mobileItemCls}>Track Record</Link>
+                <Link to="/contact" className={mobileItemCls}>Contact us</Link>
               </nav>
+              <div className="mt-6 space-y-2.5 border-t pt-5 text-xs text-muted-foreground">
+                <a href="tel:+902125349344" className="flex items-center gap-2 font-semibold text-primary"><Phone className="size-3.5 text-accent" />{company.phone}</a>
+                <a href={`mailto:${company.email}`} className="flex items-center gap-2 font-semibold text-primary"><Mail className="size-3.5 text-accent" />{company.email}</a>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

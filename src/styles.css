@@ -180,3 +180,7 @@
     animation-play-state: paused;
   }
 }
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
