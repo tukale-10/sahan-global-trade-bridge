@@ -57,7 +57,7 @@ export function Header() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="shrink-0"><img src={company.logo} alt="Sahan Export" className="h-11 w-auto md:h-13" /></Link>
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           <Link to="/" className={cn(linkCls, pathname === "/" && activeLinkCls)}>Home</Link>
           <Dropdown
             label="Corporate"
@@ -81,6 +81,7 @@ export function Header() {
           />
           <Link to="/services" className={cn(linkCls, pathname === "/services" && activeLinkCls)}>Services</Link>
           <Link to="/track-record" className={cn(linkCls, pathname === "/track-record" && activeLinkCls)}>Track Record</Link>
+          <Link to="/news" className={cn(linkCls, pathname === "/news" && activeLinkCls)}>News</Link>
           <Link to="/contact" className={cn(linkCls, pathname === "/contact" && activeLinkCls)}>Contact us</Link>
         </nav>
         <div className="flex items-center gap-3">
@@ -106,6 +107,7 @@ export function Header() {
                 <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</p>
                 <Link to="/services" className={mobileItemCls}>Services</Link>
                 <Link to="/track-record" className={mobileItemCls}>Track Record</Link>
+                <Link to="/news" className={mobileItemCls}>News</Link>
                 <Link to="/contact" className={mobileItemCls}>Contact us</Link>
               </nav>
               <div className="mt-6 space-y-2.5 border-t pt-5 text-xs text-muted-foreground">

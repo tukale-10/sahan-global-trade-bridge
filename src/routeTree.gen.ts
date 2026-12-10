@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BrandsCertificatesRouteImport } from './routes/brands-certificates'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MissionVisionRouteImport } from './routes/mission-vision'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as OurDifferenceRouteImport } from './routes/our-difference'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TrackRecordRouteImport } from './routes/track-record'
@@ -43,6 +44,11 @@ const ContactRoute = ContactRouteImport.update({
 const MissionVisionRoute = MissionVisionRouteImport.update({
   id: '/mission-vision',
   path: '/mission-vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OurDifferenceRoute = OurDifferenceRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
+  '/news': typeof NewsRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
+  '/news': typeof NewsRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/brands-certificates': typeof BrandsCertificatesRoute
   '/contact': typeof ContactRoute
   '/mission-vision': typeof MissionVisionRoute
+  '/news': typeof NewsRoute
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/brands-certificates'
     | '/contact'
     | '/mission-vision'
+    | '/news'
     | '/our-difference'
     | '/services'
     | '/track-record'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/brands-certificates'
     | '/contact'
     | '/mission-vision'
+    | '/news'
     | '/our-difference'
     | '/services'
     | '/track-record'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/brands-certificates'
     | '/contact'
     | '/mission-vision'
+    | '/news'
     | '/our-difference'
     | '/services'
     | '/track-record'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   BrandsCertificatesRoute: typeof BrandsCertificatesRoute
   ContactRoute: typeof ContactRoute
   MissionVisionRoute: typeof MissionVisionRoute
+  NewsRoute: typeof NewsRoute
   OurDifferenceRoute: typeof OurDifferenceRoute
   ServicesRoute: typeof ServicesRoute
   TrackRecordRoute: typeof TrackRecordRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/mission-vision'
       fullPath: '/mission-vision'
       preLoaderRoute: typeof MissionVisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/our-difference': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrandsCertificatesRoute: BrandsCertificatesRoute,
   ContactRoute: ContactRoute,
   MissionVisionRoute: MissionVisionRoute,
+  NewsRoute: NewsRoute,
   OurDifferenceRoute: OurDifferenceRoute,
   ServicesRoute: ServicesRoute,
   TrackRecordRoute: TrackRecordRoute,

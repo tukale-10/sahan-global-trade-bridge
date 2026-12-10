@@ -272,6 +272,13 @@ export type TrackRecordItem = {
   details: string[];
 };
 
+export const newsContent = {
+  title: "News",
+  description: "Company news and updates from Sahan Export.",
+  emptyTitle: "No news published yet",
+  emptyDescription: "Check back for company announcements and updates.",
+};
+
 export const trackRecord: TrackRecordItem[] = [
   {
     title: "Golis Tower Furnishing – Bosaso",
