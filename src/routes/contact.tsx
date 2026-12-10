@@ -21,7 +21,7 @@ export const Route = createFileRoute("/contact")({
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-12">
         <div className="overflow-hidden rounded-3xl border bg-card shadow-sm lg:col-span-5">
           <img src={pageImgs.contact} alt="Sahan Export office in Istanbul" className="aspect-[16/9] w-full object-cover" />
-          <div className="p-7 md:p-8">
+          <div className="p-5 sm:p-7 md:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Headquarters</p>
             <h2 className="mt-1.5 font-display text-2xl font-extrabold text-primary">{company.name}</h2>
             <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/contact")({
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="size-5 shrink-0 text-accent" />
-                <span><strong className="text-foreground">E-mail:</strong> <a href={`mailto:${company.email}`} className="hover:text-accent">{company.email}</a></span>
+                <span className="min-w-0 break-words"><strong className="text-foreground">E-mail:</strong> <a href={`mailto:${company.email}`} className="hover:text-accent">{company.email}</a></span>
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="size-5 shrink-0 text-accent" />
@@ -58,8 +58,8 @@ export const Route = createFileRoute("/contact")({
         </div>
 
         <div className="flex flex-col overflow-hidden rounded-3xl border bg-card shadow-sm lg:col-span-7">
-          <div className="flex items-center justify-between border-b bg-secondary/45 px-6 py-4">
-            <div>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b bg-secondary/45 px-4 py-4 sm:px-6">
+            <div className="min-w-0">
               <p className="font-display text-sm font-extrabold text-primary">Fatih, Istanbul Location</p>
               <p className="text-xs text-muted-foreground">Başak İş Merkezi · Molla Gürani Mahallesi</p>
             </div>
@@ -75,7 +75,7 @@ export const Route = createFileRoute("/contact")({
           <iframe
             title="Sahan Export on the map"
             src="https://maps.google.com/maps?q=Ba%C5%9Fak%20%C4%B0%C5%9F%20Merkezi%20Sadi%C3%A7e%C5%9Fmesi%20Sok%20Fatih%20%C4%B0stanbul&z=16&output=embed"
-            className="min-h-[420px] w-full flex-1"
+            className="min-h-[320px] w-full flex-1 sm:min-h-[420px]"
             loading="lazy"
           />
         </div>

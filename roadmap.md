@@ -7,3 +7,8 @@
 - [x] Add Our Team section to About page and upgrade all inside pages
 - [x] Expand Services page with additional sections and components
 - [x] Increase overall site font scale slightly for improved readability
+
+## Mobile Layout
+- [x] Fix small-phone headlines, product buttons, cards, and specification rows
+- [x] Improve mobile navigation, footer, touch controls, and gallery sizing
+- [x] Check all page types at phone, tablet, and desktop widths

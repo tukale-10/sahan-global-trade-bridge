@@ -47,7 +47,7 @@ const turnkeyTracks = [
 
 export function TurnkeySolutionsSection() {
   return (
-    <section className="bg-navy-deep py-24 text-primary-foreground">
+    <section className="bg-navy-deep py-16 md:py-24 text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">

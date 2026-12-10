@@ -24,7 +24,7 @@ function Dropdown({ label, active, items }: { label: string; active: boolean; it
 }
 
 const itemCls = "block rounded-xl px-3.5 py-2.5 transition hover:bg-secondary";
-const mobileItemCls = "block rounded-lg px-3.5 py-2.5 text-sm font-medium text-foreground/85 transition hover:bg-secondary hover:text-primary";
+const mobileItemCls = "flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-foreground/85 transition hover:bg-secondary hover:text-primary";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -57,7 +57,7 @@ export function Header() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="shrink-0"><img src={company.logo} alt="Sahan Export" className="h-11 w-auto md:h-13" /></Link>
-        <nav className="hidden items-center gap-5 lg:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           <Link to="/" className={cn(linkCls, pathname === "/" && activeLinkCls)}>Home</Link>
           <Dropdown
             label="Corporate"
@@ -85,16 +85,16 @@ export function Header() {
           <Link to="/contact" className={cn(linkCls, pathname === "/contact" && activeLinkCls)}>Contact us</Link>
         </nav>
         <div className="flex items-center gap-3">
-          <Button asChild className="hidden bg-accent font-display font-bold text-accent-foreground shadow-sm hover:bg-accent/90 lg:inline-flex">
+          <Button asChild className="hidden bg-accent font-display font-bold text-accent-foreground shadow-sm hover:bg-accent/90 xl:inline-flex">
             <Link to="/contact">Have any Questions? <ArrowRight className="ml-1 size-4" /></Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Menu">
+              <Button variant="outline" size="icon" className="size-11 shrink-0 xl:hidden" aria-label="Menu">
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-80 overflow-y-auto">
+            <SheetContent side="right" className="h-dvh w-80 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               <SheetHeader className="border-b pb-4 text-left">
                 <SheetTitle><img src={company.logo} alt="Sahan Export" className="h-10 w-auto" /></SheetTitle>
               </SheetHeader>
@@ -148,7 +148,7 @@ export function CapacityBanner() {
 export function Footer() {
   return (
     <footer className="border-t border-primary-foreground/10 bg-navy-deep text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4">
         <div className="md:col-span-1">
           <div className="inline-block rounded-lg bg-background p-2.5 shadow-sm"><img src={company.logo} alt="Sahan Export" className="h-9 w-auto" loading="lazy" /></div>
           <p className="mt-4 text-sm leading-relaxed text-primary-foreground/75">Export, procurement and supply from Türkiye to customers worldwide since 2012.</p>
@@ -170,11 +170,11 @@ export function Footer() {
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-accent">Sectors</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">{sectors.map((s) => <li key={s.slug}><Link to="/sectors/$slug" params={{ slug: s.slug }} className="hover:text-accent">{s.title}</Link></li>)}</ul>
         </div>
-        <div className="space-y-3 text-sm text-primary-foreground/80">
+        <div className="min-w-0 space-y-3 text-sm text-primary-foreground/80">
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-accent">Contact</h3>
           <p className="flex gap-2.5 leading-relaxed"><MapPin className="mt-0.5 size-4 shrink-0 text-accent" />{company.address}</p>
           <p className="flex items-center gap-2.5"><Phone className="size-4 shrink-0 text-accent" /><a href="tel:+902125349344" className="hover:text-accent">{company.phone}</a></p>
-          <p className="flex items-center gap-2.5"><Mail className="size-4 shrink-0 text-accent" /><a href={`mailto:${company.email}`} className="hover:text-accent">{company.email}</a></p>
+          <p className="flex items-center gap-2.5"><Mail className="size-4 shrink-0 text-accent" /><a href={`mailto:${company.email}`} className="min-w-0 break-all hover:text-accent">{company.email}</a></p>
         </div>
       </div>
       <div className="border-t border-primary-foreground/10 py-5 text-center text-xs text-primary-foreground/60">© {new Date().getFullYear()} Sahan Export LLC. All rights reserved.</div>
@@ -199,8 +199,8 @@ export function PageHero({
     <section className="relative isolate overflow-hidden border-b border-primary-foreground/10 bg-navy-deep text-primary-foreground">
       <img src={image ?? editorialPhotos.heroPort} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/85 to-navy-deep/55" />
-      <div className="mx-auto max-w-7xl px-4 py-16 md:py-24">
-        <div className="flex items-center gap-2 text-xs font-medium text-primary-foreground/70">
+      <div className="mx-auto max-w-7xl px-4 py-12 md:py-24">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-primary-foreground/70">
           <Link to="/" className="transition hover:text-accent">Home</Link>
           {parent && (
             <>
@@ -212,7 +212,7 @@ export function PageHero({
           <span className="text-accent">{title}</span>
         </div>
         {eyebrow && <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>}
-        <h1 className={cn("max-w-3xl font-display text-4xl font-extrabold tracking-tight md:text-5xl", eyebrow ? "mt-2" : "mt-4")}>{title}</h1>
+        <h1 className={cn("max-w-3xl break-words font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl", eyebrow ? "mt-2" : "mt-4")}>{title}</h1>
         {subtitle && <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 md:text-lg">{subtitle}</p>}
       </div>
     </section>

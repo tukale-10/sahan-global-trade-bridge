@@ -27,7 +27,7 @@ const serviceMeta = [
 
 export function CoreServicesSection() {
   return (
-    <section className="border-t bg-background py-24">
+    <section className="border-t bg-background py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -74,7 +74,7 @@ export function CoreServicesSection() {
 
 export function ProcessSection() {
   return (
-    <section className="border-t bg-background py-24">
+    <section className="border-t bg-background py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">How We Work</p>
@@ -107,7 +107,7 @@ export function ProcessSection() {
 
 export function WhySahanSection() {
   return (
-    <section className="bg-secondary/60 py-24">
+    <section className="bg-secondary/60 py-16 md:py-24">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Our Difference</p>
@@ -119,10 +119,10 @@ export function WhySahanSection() {
           </p>
           <div className="mt-7 rounded-2xl border bg-card p-6 shadow-xs">
             <div className="flex items-center gap-3">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                 <ShieldCheck className="size-5" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="font-display text-sm font-bold text-primary">Verified Turkish Exporter</p>
                 <p className="text-xs text-muted-foreground">Registry No. 831553 · Tax No. 7390498550 · İMMİB Member</p>
               </div>
@@ -158,7 +158,7 @@ export function WhySahanSection() {
 
 export function StartInquirySection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-24">
+    <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
       <div className="grid items-center gap-10 overflow-hidden rounded-3xl border bg-card p-6 shadow-sm md:p-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <img
@@ -182,7 +182,7 @@ export function StartInquirySection() {
               className="flex items-center gap-3 rounded-xl border bg-secondary/50 px-4 py-3 text-sm transition hover:border-accent"
             >
               <Phone className="size-4 shrink-0 text-accent" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">Direct Phone</p>
                 <p className="font-display font-bold text-primary">{company.phone}</p>
               </div>
@@ -192,9 +192,9 @@ export function StartInquirySection() {
               className="flex items-center gap-3 rounded-xl border bg-secondary/50 px-4 py-3 text-sm transition hover:border-accent"
             >
               <Mail className="size-4 shrink-0 text-accent" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">Email Desk</p>
-                <p className="font-display font-bold text-primary">{company.email}</p>
+                <p className="break-all font-display font-bold text-primary">{company.email}</p>
               </div>
             </a>
           </div>

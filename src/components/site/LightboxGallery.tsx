@@ -29,7 +29,7 @@ export function LightboxGallery({
 
   return (
     <>
-      <div className={`grid gap-4 ${gridCls}`}>
+      <div className={`grid gap-3 sm:gap-4 ${captions ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : gridCls}`}>
         {images.map((src, i) => (
           <button
             key={src}
@@ -44,7 +44,7 @@ export function LightboxGallery({
                 loading={i < 4 ? "eager" : "lazy"}
                 className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-navy-deep/50 via-transparent to-transparent p-3 opacity-0 transition group-hover:opacity-100">
+              <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-navy-deep/50 via-transparent to-transparent p-3 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0">
                 <span className="inline-flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm">
                   <Expand className="size-4" />
                 </span>
@@ -61,7 +61,7 @@ export function LightboxGallery({
       </div>
 
       <Dialog open={active !== null} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent className="max-w-4xl border-border/50 bg-navy-deep p-3 text-primary-foreground sm:p-4">
+        <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-1rem)] max-w-4xl overflow-y-auto border-border/50 bg-navy-deep p-3 pt-12 text-primary-foreground sm:p-4 sm:pt-12">
           <DialogTitle className="sr-only">
             {active !== null ? (captions?.[active] ?? `${alt} ${active + 1}`) : alt}
           </DialogTitle>
@@ -70,20 +70,20 @@ export function LightboxGallery({
               <img
                 src={images[active]}
                 alt={captions?.[active] ?? `${alt} ${active + 1}`}
-                className="max-h-[78vh] w-full rounded-lg object-contain"
+                className="max-h-[60dvh] w-full rounded-lg object-contain"
               />
               {captions?.[active] && (
                 <p className="mt-3 font-display text-sm font-bold text-primary-foreground">{captions[active]}</p>
               )}
               {images.length > 1 && (
                 <div className="mt-3 flex w-full items-center justify-between px-1">
-                  <Button variant="secondary" size="sm" onClick={prev}>
+                  <Button variant="secondary" size="sm" className="min-h-11" onClick={prev}>
                     <ChevronLeft className="mr-1 size-4" /> Previous
                   </Button>
                   <span className="text-xs font-medium text-primary-foreground/75">
                     {active + 1} / {images.length}
                   </span>
-                  <Button variant="secondary" size="sm" onClick={next}>
+                  <Button variant="secondary" size="sm" className="min-h-11" onClick={next}>
                     Next <ChevronRight className="ml-1 size-4" />
                   </Button>
                 </div>

@@ -34,13 +34,13 @@ function ProductPage() {
       />
 
       <section className="mx-auto max-w-7xl space-y-12 px-4 py-16 md:py-20">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6">
-          <Button asChild variant="outline" size="sm" className="font-display font-semibold">
+        <div className="grid gap-3 border-b pb-6 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <Button asChild variant="outline" size="sm" className="h-auto min-h-11 whitespace-normal py-3 font-display font-semibold">
             <Link to="/sectors/$slug" params={{ slug: "construction-materials" }}>
               <ArrowLeft className="mr-1.5 size-4" /> All Construction Materials
             </Link>
           </Button>
-          <Button asChild size="sm" className="bg-accent font-display font-bold text-accent-foreground hover:bg-accent/90">
+          <Button asChild size="sm" className="h-auto min-h-11 whitespace-normal bg-accent py-3 text-center font-display font-bold text-accent-foreground hover:bg-accent/90">
             <Link to="/contact">
               Request Quote for {product.title} <ArrowRight className="ml-1.5 size-4" />
             </Link>
@@ -49,8 +49,8 @@ function ProductPage() {
 
         <div className="space-y-10">
           {product.variants.map((v, i) => (
-            <div key={v.title ?? i} className="grid items-start gap-10 rounded-3xl border bg-card p-6 shadow-xs md:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+            <div key={v.title ?? i} className="grid min-w-0 items-start gap-8 rounded-3xl border bg-card p-4 shadow-xs sm:p-6 md:p-8 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-6">
                 <div className="flex items-center gap-3">
                   {product.variants.length > 1 && (
                     <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 font-display text-xs font-extrabold text-accent">
@@ -64,10 +64,10 @@ function ProductPage() {
                   {v.specs.map((s, idx) => (
                     <div
                       key={s.label}
-                      className={`grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-5 py-3.5 text-sm sm:grid-cols-2 ${idx % 2 === 0 ? "bg-secondary/45" : "bg-card"}`}
+                      className={`grid gap-1.5 px-4 py-3.5 text-sm sm:grid-cols-2 sm:gap-4 sm:px-5 ${idx % 2 === 0 ? "bg-secondary/45" : "bg-card"}`}
                     >
                       <dt className="font-display text-xs font-extrabold uppercase tracking-wider text-primary">{s.label}</dt>
-                      <dd className="font-semibold text-foreground">{s.value}</dd>
+                      <dd className="min-w-0 break-words font-semibold text-foreground">{s.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -80,7 +80,7 @@ function ProductPage() {
                 )}
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Product Photos · Click to Zoom</p>
                 <Gallery images={v.gallery} alt={v.title ?? product.title} />
               </div>
@@ -99,12 +99,12 @@ function ProductPage() {
                 key={p.slug}
                 to="/products/$slug"
                 params={{ slug: p.slug }}
-                className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
+                className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
               >
-                <div className="flex items-center gap-3 overflow-hidden">
+                <div className="flex min-w-0 items-center gap-3">
                   <img src={p.thumb} alt={p.title} loading="lazy" className="size-12 shrink-0 rounded-lg object-cover" />
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-sm font-bold text-primary group-hover:text-accent">{p.title}</h3>
+                    <h3 className="font-display text-sm font-bold text-primary group-hover:text-accent">{p.title}</h3>
                     <p className="truncate text-xs text-muted-foreground">{p.subtitle}</p>
                   </div>
                 </div>
