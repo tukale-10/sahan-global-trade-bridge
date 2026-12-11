@@ -17,3 +17,7 @@
 - [x] Dashboard and left navigation with content CRUD and photo uploads
 - [x] Connect public pages to managed news, projects, sectors, team, headlines, and menu
 - [x] Verify access controls, editing, navigation and phone layouts
+
+## Admin Design
+- [x] Refine sidebar, dashboard, content lists, and staff editor presentation
+- [x] Check desktop and phone navigation and editing dialogs

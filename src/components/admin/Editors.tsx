@@ -1,7 +1,19 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, Upload, Save, X } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  Upload,
+  Save,
+  X,
+  Search,
+  FileText,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,7 +25,8 @@ import {
   reorderContent,
 } from "@/lib/content.functions";
 import { type ContentData, type ContentRow, type ContentTable } from "@/lib/content-model";
-const input = "mt-2 min-h-11 w-full rounded-xl border bg-background px-3 py-2 text-sm";
+const input =
+  "mt-2 min-h-11 w-full rounded-xl border bg-background px-3 py-2 text-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50";
 const names: Record<ContentTable, string> = {
   news_articles: "News",
   projects: "Track Record",
@@ -180,15 +193,25 @@ export function ContentEditor({ table, data }: { table: ContentTable; data: Cont
           </Button>
         )}
       </div>
-      <label className="mt-7 block max-w-md text-sm font-medium">
-        Search
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search this section"
-          className={input}
-        />
-      </label>
+      <div className="mt-7 flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4">
+        <div className="mr-auto flex items-center gap-2 text-xs text-muted-foreground">
+          <FileText className="size-4" />
+          <span className="font-semibold text-foreground">{rows.length} items</span>
+          <span className="mx-1">·</span>
+          {rows.filter((r) => r.published).length} published<span className="mx-1">·</span>
+          {rows.filter((r) => !r.published).length} drafts
+        </div>
+        <label className="relative block w-full sm:w-64">
+          <span className="sr-only">Search</span>
+          <Search className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted-foreground" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search this section"
+            className="min-h-11 w-full rounded-xl border bg-secondary/40 py-2 pl-10 pr-3 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </label>
+      </div>
       {error && !editing && (
         <p role="alert" className="mt-4 text-sm text-destructive">
           {error}
@@ -204,22 +227,27 @@ export function ContentEditor({ table, data }: { table: ContentTable; data: Cont
           .map((row, index) => (
             <article
               key={row.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-5"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-5 shadow-xs transition-colors hover:border-primary/25"
             >
-              <div className="min-w-0">
-                <h2 className="break-words font-semibold text-primary">
-                  {row.payload["title"] ?? row.payload["name"] ?? row.payload["label"] ?? row.id}
-                </h2>
-                <p className="mt-1 break-all text-xs text-muted-foreground">
-                  {table === "menu_items"
-                    ? `${row.payload["path"] || "Dropdown group"}${row.payload["parentId"] ? " · under " + row.payload["parentId"] : ""}`
-                    : (row.payload["email"] ?? row.payload["location"] ?? row.id)}
-                </p>
-                <span
-                  className={`mt-2 inline-block rounded-full px-2 py-1 text-xs ${row.published ? "bg-primary/10 text-primary" : "bg-accent/15 text-accent-foreground"}`}
-                >
-                  {row.published ? "Published" : "Draft"}
+              <div className="flex min-w-0 flex-1 items-start gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary font-display text-sm font-semibold text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
+                <div className="min-w-0">
+                  <h2 className="break-words font-semibold text-primary">
+                    {row.payload["title"] ?? row.payload["name"] ?? row.payload["label"] ?? row.id}
+                  </h2>
+                  <p className="mt-1 break-all text-xs text-muted-foreground">
+                    {table === "menu_items"
+                      ? `${row.payload["path"] || "Dropdown group"}${row.payload["parentId"] ? " · under " + row.payload["parentId"] : ""}`
+                      : (row.payload["email"] ?? row.payload["location"] ?? row.id)}
+                  </p>
+                  <span
+                    className={`mt-2 inline-block rounded-full px-2 py-1 text-xs ${row.published ? "bg-primary/8 text-primary" : "bg-secondary text-muted-foreground"}`}
+                  >
+                    {row.published ? "Published" : "Draft"}
+                  </span>
+                </div>
               </div>
               <div className="flex flex-wrap gap-1">
                 <Button
@@ -279,8 +307,8 @@ export function ContentEditor({ table, data }: { table: ContentTable; data: Cont
           if (!open) setEditing(null);
         }}
       >
-        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
-          <DialogTitle>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl sm:max-w-2xl">
+          <DialogTitle className="border-b pb-5 font-display text-xl">
             {editing && rows.some((r) => r.id === editing.id) ? "Edit" : "Add"} {names[table]}
           </DialogTitle>
           {editing && (
@@ -503,7 +531,7 @@ export function ContentEditor({ table, data }: { table: ContentTable; data: Cont
                   </Button>
                 </section>
               )}
-              <label className="flex items-center gap-3 text-sm">
+              <label className="flex items-center gap-3 rounded-xl border bg-secondary/40 p-4 text-sm">
                 <input
                   type="checkbox"
                   checked={editing.published}
@@ -563,7 +591,10 @@ export function StaffEditor() {
     <>
       <div className="flex flex-wrap justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-primary">Staff Users</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            Workspace access
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-bold text-primary">Staff Users</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Administrators manage staff. Editors manage content only.
           </p>
@@ -588,12 +619,17 @@ export function StaffEditor() {
         {users.map((u) => (
           <article
             key={u.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-5"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-5 shadow-xs"
           >
-            <div className="min-w-0">
-              <h2 className="font-semibold text-primary">{u.name}</h2>
-              <p className="break-all text-sm text-muted-foreground">{u.email}</p>
-              <p className="mt-2 text-xs font-bold uppercase text-accent">{u.role}</p>
+            <div className="flex min-w-0 items-center gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
+                <Users className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-semibold text-primary">{u.name}</h2>
+                <p className="break-all text-sm text-muted-foreground">{u.email}</p>
+                <p className="mt-2 text-xs font-bold uppercase text-accent">{u.role}</p>
+              </div>
             </div>
             <div className="flex gap-2">
               <Button

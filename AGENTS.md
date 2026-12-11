@@ -9,3 +9,5 @@
 - Staff routes live under _authenticated/admin and use email/password accounts with public signup disabled; administrators manage accounts, editors manage content.
 - Website photos use private Lovable Cloud storage; public reads sign only paths referenced by published content because workspace policy disallows public buckets.
 - Managed menu items link only to existing destinations, support one dropdown level, and reject cycles; they never create pages.
+
+- Admin presentation stays scoped to the admin layout and editors, using shared semantic tokens; dashboard counts come from managed content rather than illustrative analytics. Why: keep the public site unchanged and staff metrics truthful.

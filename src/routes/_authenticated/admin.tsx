@@ -14,6 +14,7 @@ import {
   LogOut,
   ExternalLink,
   Contact,
+  ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/site";
@@ -41,16 +42,19 @@ function AdminLayout() {
   }, []);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { staffRole } = Route.useRouteContext();
+  const sectionLabel =
+    items.find(([id]) => pathname === (id === "dashboard" ? "/admin" : `/admin/${id}`))?.[1] ??
+    "Dashboard";
   const navigate = useNavigate();
   const query = useQueryClient();
   return (
-    <div className="flex min-h-screen bg-secondary/60">
+    <div className="flex min-h-screen bg-secondary/50">
       <aside
-        className={`${collapsed ? "w-16" : "w-16 md:w-60"} sticky top-0 flex h-dvh shrink-0 flex-col border-r bg-navy-deep text-primary-foreground`}
+        className={`${collapsed ? "w-16" : "w-16 md:w-64"} sticky top-0 flex h-dvh shrink-0 flex-col border-r bg-navy-deep text-primary-foreground`}
       >
         <Link
           to="/admin"
-          className="flex h-24 items-center justify-center border-b border-primary-foreground/10 px-3"
+          className="flex h-22 items-center justify-center border-b border-primary-foreground/10 px-3"
         >
           {collapsed ? (
             <span className="font-display font-bold text-accent">S</span>
@@ -58,11 +62,19 @@ function AdminLayout() {
             <img
               src={company.logo}
               alt="Sahan Export"
-              className="hidden w-44 rounded-lg bg-background p-2 md:block"
+              className="hidden w-44 rounded-xl bg-background p-3 md:block"
             />
           )}
         </Link>
-        <nav aria-label="Admin navigation" className="flex-1 space-y-1 overflow-y-auto p-2 pt-6">
+        <nav
+          aria-label="Admin navigation"
+          className="flex-1 space-y-1.5 overflow-y-auto p-2 pt-6 md:px-3"
+        >
+          {!collapsed && (
+            <p className="mb-4 hidden px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/40 md:block">
+              Website workspace
+            </p>
+          )}
           {items
             .filter(([id]) => id !== "users" || staffRole === "admin")
             .map(([id, label, Icon]) => (
@@ -71,14 +83,32 @@ function AdminLayout() {
                 to={id === "dashboard" ? "/admin" : "/admin/$section"}
                 {...(id === "dashboard" ? {} : { params: { section: id } })}
                 title={label}
-                className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium ${pathname === (id === "dashboard" ? "/admin" : `/admin/${id}`) ? "bg-accent text-accent-foreground" : "text-primary-foreground/70 hover:bg-primary-foreground/10"}`}
+                aria-current={
+                  pathname === (id === "dashboard" ? "/admin" : `/admin/${id}`) ? "page" : undefined
+                }
+                className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-[13px] font-medium transition-colors ${pathname === (id === "dashboard" ? "/admin" : `/admin/${id}`) ? "bg-primary-foreground/10 text-primary-foreground ring-1 ring-primary-foreground/10" : "text-primary-foreground/60 hover:bg-primary-foreground/5 hover:text-primary-foreground"}`}
               >
-                <Icon className="size-5 shrink-0" />
+                <Icon
+                  className={`size-5 shrink-0 ${pathname === (id === "dashboard" ? "/admin" : `/admin/${id}`) ? "text-accent" : ""}`}
+                />
                 {!collapsed && <span className="hidden md:inline">{label}</span>}
               </Link>
             ))}
         </nav>
-        <div className="border-t border-primary-foreground/10 p-2">
+        <div className="border-t border-primary-foreground/10 p-2 md:p-3">
+          {!collapsed && (
+            <div className="mb-3 hidden items-center gap-3 rounded-xl bg-primary-foreground/5 p-3 md:flex">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
+                SE
+              </span>
+              <div>
+                <p className="text-xs font-semibold">Staff workspace</p>
+                <p className="mt-1 text-[10px] capitalize text-primary-foreground/50">
+                  {staffRole === "admin" ? "Administrator" : "Editor"}
+                </p>
+              </div>
+            </div>
+          )}
           <Button
             aria-label="Sign out"
             variant="ghost"
@@ -96,7 +126,7 @@ function AdminLayout() {
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <header className="flex h-24 items-center justify-between gap-3 border-b bg-background px-4 sm:px-8">
+        <header className="sticky top-0 z-20 flex h-22 items-center justify-between gap-3 border-b bg-background/95 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">
             <Button
               variant="outline"
@@ -106,16 +136,21 @@ function AdminLayout() {
             >
               {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
             </Button>
-            <span className="hidden text-sm font-semibold text-muted-foreground sm:inline">
-              Sahan / Staff workspace
-            </span>
+            <div className="hidden items-center gap-2 text-xs sm:flex">
+              <span className="text-muted-foreground">Workspace</span>
+              <ChevronRight className="size-3 text-muted-foreground" />
+              <span className="font-semibold">{sectionLabel}</span>
+            </div>
           </div>
-          <Link to="/" className="flex items-center gap-2 text-sm font-semibold">
+          <Link
+            to="/"
+            className="flex min-h-11 items-center gap-2 rounded-xl border bg-card px-3 text-xs font-semibold transition-colors hover:bg-secondary"
+          >
             View website
             <ExternalLink className="size-4" />
           </Link>
         </header>
-        <main className="p-4 sm:p-8">
+        <main className="mx-auto max-w-[1600px] p-4 sm:p-8 lg:p-10">
           <Outlet />
         </main>
       </div>
