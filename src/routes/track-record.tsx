@@ -3,6 +3,7 @@ import { ArrowRight, Briefcase, Globe2, Layers, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { meta, PageHero } from "@/components/site/Layout";
 import { editorialPhotos, trackRecord } from "@/data/site";
+import { useSiteContent } from "@/components/site/ContentProvider";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/track-record")({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/track-record")({
 });
 
 function TrackRecordPage() {
+  const trackRecord = useSiteContent().projects.map(r => r.payload) as (typeof import("@/data/site").trackRecord[number] & {image?:string})[];
   return (
     <>
       <PageHero
@@ -59,7 +61,7 @@ function TrackRecordPage() {
                 <div className={cn("group relative", flipped && "md:order-2")}>
                   <div className="overflow-hidden rounded-3xl shadow-xl ring-1 ring-border/60">
                     <img
-                      src={editorialPhotos[project.photo]}
+                      src={project.image || editorialPhotos[project.photo]}
                       alt={`${project.title} — ${project.category}`}
                       loading="lazy"
                       className="aspect-[16/11] w-full object-cover transition duration-700 group-hover:scale-[1.04]"

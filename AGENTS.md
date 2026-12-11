@@ -1,6 +1,11 @@
 # Project rules
-- All site copy and image URLs live in src/data/site.ts; pages read from it. Why: one place to edit content recreated from sahanexport.com.
+- Imported copy and photo defaults live in src/data/site.ts; managed content overrides them through ContentProvider. Why: preserve the original site while allowing staff edits.
 - Images are hotlinked from sahanexport.com/wp-content/uploads. Why: faithful copy of the original site without re-hosting.
 - Shared header, footer and capacity banner render in __root.tsx via src/components/site/Layout.tsx.
 - News uses a dedicated /news route and copy from site.ts; show an honest empty state until real articles are supplied, rather than fabricated announcements.
 - Keep the compact header through tablet widths (desktop navigation starts at xl); use shrinkable card text and wrapping quote buttons so long product names never widen the viewport.
+- Staff CMS records use separate entity tables with JSON payloads; defaults in content-model.ts hydrate imported records until their first edit, preserving original source copy without duplicate seeds.
+- Public content is loaded through a publishable client and published-only policies; staff writes and user administration verify roles server-side, with roles only in user_roles.
+- Staff routes live under _authenticated/admin and use email/password accounts with public signup disabled; administrators manage accounts, editors manage content.
+- Website photos use private Lovable Cloud storage; public reads sign only paths referenced by published content because workspace policy disallows public buckets.
+- Managed menu items link only to existing destinations, support one dropdown level, and reject cycles; they never create pages.

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CoreServicesSection, ProcessSection, StartInquirySection, WhySahanSection } from "@/components/site/HomeSections";
+import { useSiteContent } from "@/components/site/ContentProvider";
 import { aboutImg, corporate, editorialPhotos, heroImage, homeSectors, partners, trackRecord, values } from "@/data/site";
 import { meta } from "@/components/site/Layout";
 
@@ -26,21 +27,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const content = useSiteContent();
+  const hero = content.site_headlines.find(r => r.id === "hero")?.payload;
+  const homeSectors = content.sectors.map(r => r.payload) as typeof import("@/data/site").homeSectors;
+  const trackRecord = content.projects.map(r => r.payload) as (typeof import("@/data/site").trackRecord[number] & {image?:string})[];
   const featuredProjects = trackRecord.slice(0, 3);
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep text-primary-foreground">
-        <img src={editorialPhotos.heroPort} alt="Container ship docked at Istanbul maritime terminal" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src={hero?.["image"] || editorialPhotos.heroPort} alt="Container ship docked at Istanbul maritime terminal" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/75 to-navy-deep/35" />
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:pt-20 md:pb-36 md:pt-32">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
-            Istanbul, Türkiye · Since 2012
+            {hero?.["eyebrow"] || "Istanbul, Türkiye · Since 2012"}
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-[clamp(2rem,10vw,3rem)] font-extrabold leading-[1.06] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            Export and <span className="text-accent">Procurement</span> Consultants
+            {hero?.["title"] || "Export and Procurement Consultants"}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg md:text-xl">
-            Sahan Export have over 14 years of experience for delivering critical supplies to developing nations. We are experts in tendering and the completion of supply of contracts across the globe.
+            {hero?.["description"]}
           </p>
           <div className="mt-7 grid gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
             <Button asChild size="lg" className="bg-accent px-7 font-display text-base font-bold text-accent-foreground shadow-lg hover:bg-accent/90">
@@ -189,7 +194,7 @@ function Index() {
               >
                 <div className="relative overflow-hidden">
                   <img
-                    src={editorialPhotos[proj.photo]}
+                    src={proj.image || editorialPhotos[proj.photo]}
                     alt={proj.title}
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"

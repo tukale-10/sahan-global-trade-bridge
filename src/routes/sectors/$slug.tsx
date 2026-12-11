@@ -2,11 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gallery, meta, PageHero } from "@/components/site/Layout";
+import { useSiteContent } from "@/components/site/ContentProvider";
+import { getPublicContent } from "@/lib/content.functions";
 import { editorialPhotos, homeSectors, products, sectors } from "@/data/site";
 
 export const Route = createFileRoute("/sectors/$slug")({
-  loader: ({ params }) => {
-    const sector = sectors.find((s) => s.slug === params.slug);
+  loader: async ({ params }) => {
+    const content = await getPublicContent();
+    const sector = content.sectors.find((s) => s.id === params.slug)?.payload as (typeof sectors[number] & {img?:string}) | undefined;
     if (!sector) throw notFound();
     return { sector };
   },
@@ -22,8 +25,8 @@ export const Route = createFileRoute("/sectors/$slug")({
 function SectorPage() {
   const { sector } = Route.useLoaderData();
   const isSteel = sector.slug === "construction-materials";
-  const heroImg = homeSectors.find((s) => s.slug === sector.slug)?.img ?? editorialPhotos.logistics;
-  const otherSectors = homeSectors.filter((s) => s.slug !== sector.slug);
+  const heroImg = sector.img || homeSectors.find((s) => s.slug === sector.slug)?.img || editorialPhotos.logistics;
+  const otherSectors = useSiteContent().sectors.map(r => r.payload).filter(s => s["slug"] !== sector.slug) as typeof homeSectors;
 
   return (
     <>
@@ -35,9 +38,9 @@ function SectorPage() {
       />
 
       <section className="mx-auto max-w-7xl space-y-16 px-4 py-20">
-        {(sector.intro.length > 0 || sector.blocks.length > 0) && (
+        {(sector.intro.length > 0 || (sector.blocks ?? []).length > 0) && (
           <div className="grid items-start gap-10 lg:grid-cols-12">
-            <div className={sector.blocks.length > 0 ? "space-y-5 lg:col-span-5" : "max-w-3xl space-y-5 lg:col-span-12"}>
+            <div className={(sector.blocks ?? []).length > 0 ? "space-y-5 lg:col-span-5" : "max-w-3xl space-y-5 lg:col-span-12"}>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Sector Overview</p>
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
                 {sector.intro.map((p) => <p key={p}>{p}</p>)}
@@ -49,9 +52,9 @@ function SectorPage() {
               </div>
             </div>
 
-            {sector.blocks.length > 0 && (
+            {(sector.blocks ?? []).length > 0 && (
               <div className="space-y-5 lg:col-span-7">
-                {sector.blocks.map((b, idx) => (
+                {(sector.blocks ?? []).map((b, idx) => (
                   <div key={b.heading ?? idx} className="rounded-2xl border bg-card p-6 shadow-xs">
                     {b.heading && <h2 className="font-display text-lg font-extrabold text-primary">{b.heading}</h2>}
                     {b.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>}

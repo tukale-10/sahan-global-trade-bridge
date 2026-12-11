@@ -12,3 +12,8 @@
 - [x] Fix small-phone headlines, product buttons, cards, and specification rows
 - [x] Improve mobile navigation, footer, touch controls, and gallery sizing
 - [x] Check all page types at phone, tablet, and desktop widths
+## Staff Admin
+- [x] Staff-only authentication, initial account, and administrator/editor user management
+- [x] Dashboard and left navigation with content CRUD and photo uploads
+- [x] Connect public pages to managed news, projects, sectors, team, headlines, and menu
+- [x] Verify access controls, editing, navigation and phone layouts

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { company, corporate, editorialPhotos, homeSectors, sectors } from "@/data/site";
 import { LightboxGallery } from "@/components/site/LightboxGallery";
+import { useSiteContent } from "./ContentProvider";
 import { cn } from "@/lib/utils";
 
 const linkCls = "relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-primary";
@@ -29,8 +30,9 @@ const mobileItemCls = "flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isCorporate = corporate.some((c) => pathname === c.to);
-  const isSector = pathname.startsWith("/sectors/") || pathname.startsWith("/products/");
+  const menu = useSiteContent().menu_items;
+  const renderLink = (row: typeof menu[number], mobile = false) => <Link key={row.id} to={row.payload["path"]} className={cn(mobile ? mobileItemCls : linkCls, pathname === row.payload["path"] && activeLinkCls)}>{row.payload["label"]}</Link>;
+  const topItems = menu.filter(r => !r.payload["parentId"]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
@@ -58,31 +60,10 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="shrink-0"><img src={company.logo} alt="Sahan Export" className="h-11 w-auto md:h-13" /></Link>
         <nav className="hidden items-center gap-5 xl:flex">
-          <Link to="/" className={cn(linkCls, pathname === "/" && activeLinkCls)}>Home</Link>
-          <Dropdown
-            label="Corporate"
-            active={isCorporate}
-            items={corporate.map((c) => (
-              <Link key={c.to} to={c.to} className={cn(itemCls, pathname === c.to && "bg-secondary")}>
-                <span className="block text-sm font-semibold text-primary">{c.title}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{c.summary}</span>
-              </Link>
-            ))}
-          />
-          <Dropdown
-            label="Sectors"
-            active={isSector}
-            items={homeSectors.map((s) => (
-              <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={cn(itemCls, pathname === `/sectors/${s.slug}` && "bg-secondary")}>
-                <span className="block text-sm font-semibold text-primary">{s.title}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{s.summary}</span>
-              </Link>
-            ))}
-          />
-          <Link to="/services" className={cn(linkCls, pathname === "/services" && activeLinkCls)}>Services</Link>
-          <Link to="/track-record" className={cn(linkCls, pathname === "/track-record" && activeLinkCls)}>Track Record</Link>
-          <Link to="/news" className={cn(linkCls, pathname === "/news" && activeLinkCls)}>News</Link>
-          <Link to="/contact" className={cn(linkCls, pathname === "/contact" && activeLinkCls)}>Contact us</Link>
+          {topItems.map(row => {
+            const children = menu.filter(r => r.payload["parentId"] === row.id);
+            return children.length ? <Dropdown key={row.id} label={row.payload["label"]} active={children.some(r => r.payload["path"] === pathname)} items={children.map(child => <Link key={child.id} to={child.payload["path"]} className={itemCls}>{child.payload["label"]}</Link>)} /> : renderLink(row);
+          })}
         </nav>
         <div className="flex items-center gap-3">
           <Button asChild className="hidden bg-accent font-display font-bold text-accent-foreground shadow-sm hover:bg-accent/90 xl:inline-flex">
@@ -99,16 +80,7 @@ export function Header() {
                 <SheetTitle><img src={company.logo} alt="Sahan Export" className="h-10 w-auto" /></SheetTitle>
               </SheetHeader>
               <nav className="mt-4 flex flex-col gap-1" onClick={() => setOpen(false)}>
-                <Link to="/" className={mobileItemCls}>Home</Link>
-                <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Corporate</p>
-                {corporate.map((c) => <Link key={c.to} to={c.to} className={mobileItemCls}>{c.title}</Link>)}
-                <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Sectors</p>
-                {sectors.map((s) => <Link key={s.slug} to="/sectors/$slug" params={{ slug: s.slug }} className={mobileItemCls}>{s.title}</Link>)}
-                <p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</p>
-                <Link to="/services" className={mobileItemCls}>Services</Link>
-                <Link to="/track-record" className={mobileItemCls}>Track Record</Link>
-                <Link to="/news" className={mobileItemCls}>News</Link>
-                <Link to="/contact" className={mobileItemCls}>Contact us</Link>
+                {topItems.map(row => {const children = menu.filter(r => r.payload["parentId"] === row.id); return children.length ? <div key={row.id}><p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">{row.payload["label"]}</p>{children.map(child => renderLink(child, true))}</div> : renderLink(row, true);})}
               </nav>
               <div className="mt-6 space-y-2.5 border-t pt-5 text-xs text-muted-foreground">
                 <a href="tel:+902125349344" className="flex items-center gap-2 font-semibold text-primary"><Phone className="size-3.5 text-accent" />{company.phone}</a>
@@ -146,6 +118,7 @@ export function CapacityBanner() {
 }
 
 export function Footer() {
+  const sectors = useSiteContent().sectors.map(r => r.payload) as typeof import("@/data/site").sectors;
   return (
     <footer className="border-t border-primary-foreground/10 bg-navy-deep text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4">

@@ -1,3 +1,4 @@
+import { useSiteContent } from "@/components/site/ContentProvider";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, Building2, CheckCircle2, Globe2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,12 +19,17 @@ const specializations = [
 
 export const Route = createFileRoute("/about")({
   head: () => meta("About Us", "Sahan Export LLC, founded 2012 in Istanbul: export, import, procurement and supply with 14 years of experience.", pageImgs.about),
-  component: () => (
+  component: AboutPage,
+});
+
+function AboutPage() {
+  const headline = useSiteContent().site_headlines.find(r => r.id === "about")?.payload;
+  return (
     <>
       <PageHero
         eyebrow="Corporate Profile"
-        title="About Us"
-        subtitle="Who we are? Istanbul-based global procurement, export, and supply chain solutions since 2012."
+        title={headline?.["title"] || "About Us"}
+        subtitle={headline?.["description"] || "Who we are? Istanbul-based global procurement, export, and supply chain solutions since 2012."}
         image={editorialPhotos.heroPort}
       />
 
@@ -134,5 +140,5 @@ export const Route = createFileRoute("/about")({
         subtitle="Our Istanbul-based directors and export specialists handle sourcing, documentation, and direct client coordination."
       />
     </>
-  ),
-});
+  );
+}

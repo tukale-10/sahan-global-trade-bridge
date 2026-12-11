@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Factory, Landmark, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSiteContent } from "./ContentProvider";
 import { editorialPhotos, homeSectors } from "@/data/site";
 
 const turnkeyTracks = [
@@ -107,6 +108,7 @@ export function TurnkeySolutionsSection() {
 }
 
 export function ServiceSectorsStrip() {
+  const homeSectors = useSiteContent().sectors.map(r => r.payload) as typeof import("@/data/site").homeSectors;
   return (
     <section className="border-t bg-secondary/50 py-20">
       <div className="mx-auto max-w-7xl px-4">

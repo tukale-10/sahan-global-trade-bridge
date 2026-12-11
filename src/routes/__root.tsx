@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 
 import { Header, Footer, CapacityBanner } from "@/components/site/Layout";
 import appCss from "../styles.css?url";
+import { supabase } from "@/integrations/supabase/client";
+import { getPublicContent } from "@/lib/content.functions";
+import { ContentProvider } from "@/components/site/ContentProvider";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -75,6 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: () => getPublicContent(),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -124,16 +129,30 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const data = Route.useLoaderData();
+  const router = useRouter();
+  const pathname = useRouterState({select: s => s.location.pathname});
+  const admin = pathname.startsWith("/admin") || pathname === "/auth";
+  useEffect(() => {
+    const {data: {subscription}} = supabase.auth.onAuthStateChange(event => {
+      if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
+      <ContentProvider data={data}>
+      {!admin && <Header />}
       <main>
         <Outlet />
       </main>
-      <CapacityBanner />
-      <Footer />
+      {!admin && <CapacityBanner />}
+      {!admin && <Footer />}
+      </ContentProvider>
     </QueryClientProvider>
   );
 }

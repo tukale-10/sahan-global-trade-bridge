@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import { staff } from "@/data/site";
+import { useSiteContent } from "./ContentProvider";
 
 const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, "")}`;
 const initials = (name: string) =>
@@ -22,6 +22,7 @@ export function TeamSection({
   subtitle?: string;
   mutedBg?: boolean;
 }) {
+  const staff = useSiteContent().team_members.map(r => r.payload) as {name:string;role:string;email:string;phones:string[]}[];
   return (
     <section className={mutedBg ? "border-t bg-secondary/60 py-20 md:py-24" : "border-t bg-background py-20 md:py-24"}>
       <div className="mx-auto max-w-7xl px-4">
