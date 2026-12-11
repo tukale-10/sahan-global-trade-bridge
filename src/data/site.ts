@@ -8,6 +8,8 @@ import airportFuelAsset from "@/assets/fuel-storage-tanks.jpg.asset.json";
 import furnitureFactoryAsset from "@/assets/furniture-workshop.jpg.asset.json";
 import waterBottlingAsset from "@/assets/water-bottling-line.jpg.asset.json";
 import stadiumTurfAsset from "@/assets/stadium-pitch.jpg.asset.json";
+import kowkabSteelAsset from "@/assets/kowkab-steel-partner.png.asset.json";
+import agabsoorAsset from "@/assets/agabsoor-building-material-partner.png.asset.json";
 
 const U = "https://sahanexport.com/wp-content/uploads";
 
@@ -224,10 +226,11 @@ export const homeSectors = [
   { slug: "tanker-trailer", title: "Tankers and Trailers", summary: "Fuel, LPG & water tankers plus heavy-duty semi-trailers.", img: `${U}/2024/12/SAHAN-TANKER.png` },
   { slug: "electric-materials", title: "Electric Materials", summary: "Cables, switchgear, transformers & project power equipment.", img: `${U}/2024/12/SAHAN-ELEKTRIK.png` },
 ];
-export const partners = ["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
+export const partners = [...["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
   const [name, n] = p.split(":");
+  if (name === "agabsoor") return { name: "Agabsoor Building Material", img: agabsoorAsset.url };
   return { name: name ?? "", img: `${U}/2024/12/${n ?? ""}.png` };
-});
+}), { name: "Kowkab Steel", img: kowkabSteelAsset.url }];
 export const values = [
   { title: "Integrity", summary: "Honest commitments on every contract and tender.", img: `${U}/2024/12/Adsiz-tasarim-27.png` },
   { title: "Transparency", summary: "Clear pricing, documentation, and shipment updates.", img: `${U}/2024/12/Adsiz-tasarim-28.png` },
