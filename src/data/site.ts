@@ -11,6 +11,8 @@ import stadiumTurfAsset from "@/assets/stadium-pitch.jpg.asset.json";
 import kowkabSteelAsset from "@/assets/kowkab-steel-partner.png.asset.json";
 import agabsoorAsset from "@/assets/agabsoor-building-material-partner.png.asset.json";
 
+const partnerLogos = import.meta.glob<{ url: string }>("@/assets/partner-logo-*.png.asset.json", { eager: true, import: "default" });
+
 const U = "https://sahanexport.com/wp-content/uploads";
 
 export const editorialPhotos = {
@@ -229,7 +231,7 @@ export const homeSectors = [
 export const partners = [...["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
   const [name, n] = p.split(":");
   if (name === "agabsoor") return { name: "Agabsoor Building Material", img: agabsoorAsset.url };
-  return { name: name ?? "", img: `${U}/2024/12/${n ?? ""}.png` };
+  return { name: name ?? "", img: partnerLogos[`/src/assets/partner-logo-${n ?? ""}.png.asset.json`]?.url ?? `${U}/2024/12/${n ?? ""}.png` };
 }), { name: "Kowkab Steel", img: kowkabSteelAsset.url }];
 export const values = [
   { title: "Integrity", summary: "Honest commitments on every contract and tender.", img: `${U}/2024/12/Adsiz-tasarim-27.png` },

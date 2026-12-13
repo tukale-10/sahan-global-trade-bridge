@@ -21,3 +21,7 @@
 ## Admin Design
 - [x] Refine sidebar, dashboard, content lists, and staff editor presentation
 - [x] Check desktop and phone navigation and editing dialogs
+
+## Logos & Mission
+- [x] Trim partner logos so they fill their cards
+- [x] Replace old Mission graphic with a site-styled card

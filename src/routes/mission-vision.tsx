@@ -16,7 +16,23 @@ export const Route = createFileRoute("/mission-vision")({
       />
       <section className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <img src={pageImgs.mission} alt="Mission and vision" className="w-full rounded-2xl border bg-card shadow-lg" />
+          <div className="relative overflow-hidden rounded-2xl bg-navy-deep p-8 text-primary-foreground shadow-lg">
+            <div className="absolute -right-10 -top-10 size-40 rounded-full border-[14px] border-accent/20" aria-hidden="true" />
+            <div className="absolute -bottom-12 -left-8 size-36 rounded-full border-[10px] border-primary-foreground/10" aria-hidden="true" />
+            <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-accent">Our Direction</p>
+            <h2 className="relative mt-2 font-display text-3xl font-extrabold">Clear goals, trusted delivery</h2>
+            <div className="relative mt-7 grid grid-cols-3 gap-3">
+              {[[Target, "Mission"], [Compass, "Vision"], [Handshake, "Win to Win"]].map(([Icon, label]) => {
+                const I = Icon as typeof Target;
+                return (
+                  <div key={label as string} className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 px-2 py-4 text-center">
+                    <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground"><I className="size-5" /></span>
+                    <span className="text-xs font-semibold leading-tight sm:text-sm">{label as string}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           <img src={editorialPhotos.heroPort} alt="International shipping port" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-md" />
         </div>
         <div className="space-y-6 lg:col-span-7">

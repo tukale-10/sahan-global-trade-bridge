@@ -230,8 +230,8 @@ function Index() {
         <div className="mask-fade-x relative mt-10 overflow-hidden">
           <div className="flex w-max animate-marquee items-center gap-6 px-6">
             {[...partners, ...partners].map((p, idx) => (
-              <div key={`${p.name}-${idx}`} className="flex h-22 w-44 shrink-0 items-center justify-center rounded-2xl border bg-card p-4 shadow-xs">
-                <img src={p.img} alt={p.name} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
+              <div key={`${p.name}-${idx}`} className="flex h-28 w-56 shrink-0 items-center justify-center rounded-2xl border bg-card px-6 py-5 shadow-xs">
+                <img src={p.img} alt={p.name} loading="lazy" className="h-full w-full object-contain" />
               </div>
             ))}
           </div>
