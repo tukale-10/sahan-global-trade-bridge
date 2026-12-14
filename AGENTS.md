@@ -11,3 +11,4 @@
 - Managed menu items link only to existing destinations, support one dropdown level, and reject cycles; they never create pages.
 
 - Admin presentation stays scoped to the admin layout and editors, using shared semantic tokens; dashboard counts come from managed content rather than illustrative analytics. Why: keep the public site unchanged and staff metrics truthful.
+- News detail routes use `news_.$id.tsx` so `/news/:id` renders independently of the listing; resolve only published IDs and preserve the CMS row ID as the stable address.

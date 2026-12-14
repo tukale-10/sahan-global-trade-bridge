@@ -21,6 +21,7 @@ import { Route as OurDifferenceRouteImport } from './routes/our-difference'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TrackRecordRouteImport } from './routes/track-record'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as NewsIdRouteImport } from './routes/news_.$id'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as SectorsSlugRouteImport } from './routes/sectors/$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
@@ -85,6 +86,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const NewsIdRoute = NewsIdRouteImport.update({
+  id: '/news_/$id',
+  path: '/news/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/news/$id': typeof NewsIdRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/our-difference': typeof OurDifferenceRoute
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
+  '/news/$id': typeof NewsIdRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/admin/$section': typeof AuthenticatedAdminSectionRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/track-record': typeof TrackRecordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/news_/$id': typeof NewsIdRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/_authenticated/admin/$section': typeof AuthenticatedAdminSectionRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/track-record'
     | '/admin'
+    | '/news/$id'
     | '/products/$slug'
     | '/sectors/$slug'
     | '/admin/$section'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/our-difference'
     | '/services'
     | '/track-record'
+    | '/news/$id'
     | '/products/$slug'
     | '/sectors/$slug'
     | '/admin/$section'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/track-record'
     | '/_authenticated/admin'
+    | '/news_/$id'
     | '/products/$slug'
     | '/sectors/$slug'
     | '/_authenticated/admin/$section'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   OurDifferenceRoute: typeof OurDifferenceRoute
   ServicesRoute: typeof ServicesRoute
   TrackRecordRoute: typeof TrackRecordRoute
+  NewsIdRoute: typeof NewsIdRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   SectorsSlugRoute: typeof SectorsSlugRoute
 }
@@ -315,6 +328,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/news_/$id': {
+      id: '/news_/$id'
+      path: '/news/$id'
+      fullPath: '/news/$id'
+      preLoaderRoute: typeof NewsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
@@ -382,6 +402,7 @@ const rootRouteChildren: RootRouteChildren = {
   OurDifferenceRoute: OurDifferenceRoute,
   ServicesRoute: ServicesRoute,
   TrackRecordRoute: TrackRecordRoute,
+  NewsIdRoute: NewsIdRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   SectorsSlugRoute: SectorsSlugRoute,
 }
