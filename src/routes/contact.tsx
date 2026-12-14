@@ -74,7 +74,7 @@ export const Route = createFileRoute("/contact")({
           </div>
           <iframe
             title="Sahan Export on the map"
-            src="https://maps.google.com/maps?q=Ba%C5%9Fak%20%C4%B0%C5%9F%20Merkezi%20Sadi%C3%A7e%C5%9Fmesi%20Sok%20Fatih%20%C4%B0stanbul&z=16&output=embed"
+            src="https://maps.google.com/maps?q=Sahan%20Export%20Ltd%2C%20Molla%20G%C3%BCrani%2C%20Sadi%20%C3%87e%C5%9Fmesi%20Sk.%20No%3A25%2C%2034093%20Fatih/%C4%B0stanbul&z=17&output=embed"
             className="min-h-[320px] w-full flex-1 sm:min-h-[420px]"
             loading="lazy"
           />
