@@ -39,6 +39,10 @@ export const editorialPhotos = {
   furnitureFactory: furnitureFactoryAsset.url,
   waterBottling: waterBottlingAsset.url,
   stadiumTurf: stadiumTurfAsset.url,
+  steelYard: px("steel-sections-crane"),
+  freight: px("flatbed-trailer"),
+  office: px("office-workstations"),
+  powerSupply: px("substation"),
 };
 
 export const company = {
@@ -191,11 +195,11 @@ export const products: Product[] = [
     variants: [{ specs: s(["Length", "6 Meters up to 16 Meters"], ["Dimension", "Once folded bundles available"], ["Diameters Range", "Ø 8 mm – Ø 50 mm"], ["Lengths Range", "6 mt – 18 mt"]), gallery: gx("2024/12", ["1-4.png", "2-5.png", "3-5.png", "4-4.png"], ["rebar-stacked", "rebar-bundle", "rebar-closeup", "rebar-site"]) }],
   },
   {
-    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: u("2024/12/2-4.png", px("steel-sheets-warehouse")),
+    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: u("2024/12/2-4.png", px("hot-rolled-coils")),
     variants: [
       { specs: s(["Size", "12x4mm – 100x12mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & painted", gallery: gx("2024/12", ["1-5.png", "2-6.png"], ["steel-sheets-warehouse"]) },
-      { title: "Hot Rolled Sheets", specs: s(["Thickness", "1.30mm – 50.00mm"], ["Width", "1000mm – 1500mm – 2000mm"], ["Length", "2000mm – 12000mm"]), gallery: [] },
-      { title: "Cold Rolled Sheets", specs: s(["Thickness", "0.30mm – 2.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 6000mm"]), gallery: [] },
+      { title: "Hot Rolled Sheets", specs: s(["Thickness", "1.30mm – 50.00mm"], ["Width", "1000mm – 1500mm – 2000mm"], ["Length", "2000mm – 12000mm"]), gallery: pxs("hot-rolled-coils") },
+      { title: "Cold Rolled Sheets", specs: s(["Thickness", "0.30mm – 2.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 6000mm"]), gallery: pxs("cold-rolled-coil") },
     ],
   },
   {
@@ -220,7 +224,7 @@ export const products: Product[] = [
   },
   {
     slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: u("2024/12/8-3.png", px("steel-bars-yard")),
-    variants: [{ specs: s(["Diameter", "5.0mm – 32.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: gx("2024/12", ["1-11.png", "2-12.png", "3-10.png"], ["steel-bars-yard"]) }],
+    variants: [{ specs: s(["Diameter", "5.0mm – 32.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: gx("2024/12", ["1-11.png", "2-12.png", "3-10.png"], ["steel-bars-yard", "wire-rod-coils"]) }],
   },
   {
     slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: u("2024/12/9-3.png", px("tear-drop-plate")),
@@ -267,7 +271,7 @@ export const processSteps = [
 ] as const;
 export const aboutImg = u("2024/12/sahanaboutus.png");
 export const talkImg = u("2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg");
-export const pageImgs = { about: u("2024/12/sahan-gif.gif"), mission: u("2024/12/missionvision.gif", u("2024/12/sahanaboutus.png")), difference: u("2024/12/sahangif1.gif", editorialPhotos.consulting), contact: u("2024/12/import-export-istanbul-company.jpg"), services: u("2024/12/services-2.png", editorialPhotos.logistics) };
+export const pageImgs = { about: u("2024/12/sahan-gif.gif"), mission: u("2024/12/missionvision.gif", u("2024/12/sahanaboutus.png")), difference: u("2024/12/sahangif1.gif", editorialPhotos.consulting), contact: u("2024/12/import-export-istanbul-company.jpg"), services: u("2024/12/services-2.png", px("tube-racks")) };
 export const servicesContent = {
   title: "Our Services",
   intro:
@@ -357,7 +361,7 @@ export const trackRecord: TrackRecordItem[] = [
     title: "Submersible Water Pump and Generator Tender",
     location: "East Africa",
     category: "Supply Tender",
-    photo: "logistics",
+    photo: "powerSupply",
     details: ["Submersible Water pumps and Generators tender"],
   },
 ];
