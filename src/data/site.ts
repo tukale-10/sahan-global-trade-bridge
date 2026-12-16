@@ -13,7 +13,10 @@ import agabsoorAsset from "@/assets/agabsoor-building-material-partner.png.asset
 
 const partnerLogos = import.meta.glob<{ url: string }>("@/assets/partner-logo-*.png.asset.json", { eager: true, import: "default" });
 
-const U = "https://sahanexport.com/wp-content/uploads";
+// Photos recovered from the original site are stored as assets; anything not recovered uses a fallback.
+const recovered = import.meta.glob<{ url: string }>("@/assets/legacy/*.asset.json", { eager: true, import: "default" });
+const found = (path: string) => recovered[`/src/assets/legacy/${path.replaceAll("/", "-")}.asset.json`]?.url;
+const u = (path: string, fallback = "") => found(path) ?? fallback;
 
 export const editorialPhotos = {
   heroPort: heroPortAsset.url,
@@ -30,7 +33,7 @@ export const editorialPhotos = {
 
 export const company = {
   name: "Sahan Export LLC",
-  logo: `${U}/2026/06/logo-horisontal.png`,
+  logo: u("2024/12/logo-horisontal-1-1.png"),
   phone: "+90 (212) 5349344",
   fax: "+90 (212) 5349344",
   email: "info@sahanexport.com",
@@ -44,14 +47,14 @@ export const company = {
   map: "https://maps.google.com/?cid=17272007896848992381",
 };
 
-export const heroImage = `${U}/2024/12/pexels-photo-3840441.jpeg`;
+export const heroImage = u("2024/12/pexels-photo-3840441.jpeg");
 export const heroSlides = [
-  `${U}/2024/12/pexels-photo-3840441.jpeg`,
-  `${U}/2024/12/ANA-EKRAN-TASITLAR.png`,
-  `${U}/2024/12/ANA-EKRAN-DEMIR-CELIK.gif`,
-  `${U}/2024/12/ANA-EKRAN-DEMIR.jpg`,
-  `${U}/2024/12/elektrik-1.png`,
-  `${U}/2024/12/ruzgar.png`,
+  u("2024/12/pexels-photo-3840441.jpeg"),
+  u("2024/12/ANA-EKRAN-TASITLAR.png"),
+  u("2024/12/ANA-EKRAN-DEMIR-CELIK.gif"),
+  u("2024/12/ANA-EKRAN-DEMIR.jpg"),
+  u("2024/12/elektrik-1.png"),
+  u("2024/12/ruzgar.png"),
 ];
 
 export const staff = [
@@ -64,10 +67,10 @@ export const staff = [
 ];
 
 export const corporate = [
-  { to: "/about", title: "About Us", summary: "Istanbul-based export & supply company founded in 2012.", img: `${U}/2024/12/Adsiz-tasarim-2-3.png` },
-  { to: "/mission-vision", title: "Mission & Vision", summary: "Win-to-win trade built on reliability and market insight.", img: `${U}/2024/12/Adsiz-tasarim-3-1.png` },
-  { to: "/our-difference", title: "Our Difference", summary: "Factory-direct sourcing, flexibility, and end-to-end care.", img: `${U}/2024/12/Adsiz-tasarim-4-1.png` },
-  { to: "/brands-certificates", title: "Our Brands & Certificates", summary: "Turkish tax, İMMİB membership, and trademark records.", img: `${U}/2024/12/Adsiz-tasarim-5-1.png` },
+  { to: "/about", title: "About Us", summary: "Istanbul-based export & supply company founded in 2012.", img: u("2024/12/Adsiz-tasarim-2-3.png") },
+  { to: "/mission-vision", title: "Mission & Vision", summary: "Win-to-win trade built on reliability and market insight.", img: u("2024/12/Adsiz-tasarim-3-1.png") },
+  { to: "/our-difference", title: "Our Difference", summary: "Factory-direct sourcing, flexibility, and end-to-end care.", img: u("2024/12/Adsiz-tasarim-4-1.png") },
+  { to: "/brands-certificates", title: "Our Brands & Certificates", summary: "Turkish tax, İMMİB membership, and trademark records.", img: u("2024/12/Adsiz-tasarim-5-1.png") },
 ] as const;
 
 export type Block = { heading?: string; items?: string[]; text?: string };
@@ -82,7 +85,7 @@ export type Sector = {
   note?: string;
 };
 
-const g = (base: string, names: string[]) => names.map((n) => `${U}/${base}/${n}`);
+const g = (base: string, names: string[]) => names.map((n) => found(`${base}/${n}`)).filter((url): url is string => Boolean(url));
 
 export const sectors: Sector[] = [
   {
@@ -157,12 +160,12 @@ export const sectors: Sector[] = [
     blocks: [],
     gallery: [],
     cards: [
-      { title: "Petrol Tanker", img: `${U}/2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg` },
-      { title: "LPG Tanker", img: `${U}/2025/01/tanker-dis-ticaret-firmasi-1.jpg` },
-      { title: "Lowbed", img: `${U}/2025/01/lowbed-dis-ticaret-firmasi-5.jpg` },
-      { title: "Tipper", img: `${U}/2025/01/tipper-dis-ticaret-firmasi-2.jpg` },
-      { title: "Multi Cargo Carrier", img: `${U}/2025/01/multi-cargo-carrier-dis-ticaret-firmasi-1.jpg` },
-      { title: "Flatbed", img: `${U}/2025/01/flatbed-dis-ticaret-firmasi-1.jpg` },
+      { title: "Petrol Tanker", img: u("2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg", u("2024/12/SAHAN-TANKER.png")) },
+      { title: "LPG Tanker", img: u("2025/01/tanker-dis-ticaret-firmasi-1.jpg", u("2024/12/SAHAN-TANKER.png")) },
+      { title: "Lowbed", img: u("2025/01/lowbed-dis-ticaret-firmasi-5.jpg", u("2024/12/SAHAN-TANKER.png")) },
+      { title: "Tipper", img: u("2025/01/tipper-dis-ticaret-firmasi-2.jpg", u("2024/12/SAHAN-TANKER.png")) },
+      { title: "Multi Cargo Carrier", img: u("2025/01/multi-cargo-carrier-dis-ticaret-firmasi-1.jpg", u("2024/12/SAHAN-TANKER.png")) },
+      { title: "Flatbed", img: u("2025/01/flatbed-dis-ticaret-firmasi-1.jpg", u("2024/12/SAHAN-TANKER.png")) },
     ],
   },
 ];
@@ -174,11 +177,11 @@ const s = (...p: [string, string][]) => p.map(([label, value]) => ({ label, valu
 
 export const products: Product[] = [
   {
-    slug: "deformed-reinforcing-steel-bars", title: "Deformed Reinforcing Steel Bars", subtitle: "Steel Bar", thumb: `${U}/2024/12/crop-0-0-436-280-0-1-3.png`,
+    slug: "deformed-reinforcing-steel-bars", title: "Deformed Reinforcing Steel Bars", subtitle: "Steel Bar", thumb: u("2024/12/crop-0-0-436-280-0-1-3.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Length", "6 Meters up to 16 Meters"], ["Dimension", "Once folded bundles available"], ["Diameters Range", "Ø 8 mm – Ø 50 mm"], ["Lengths Range", "6 mt – 18 mt"]), gallery: g("2024/12", ["1-4.png", "2-5.png", "3-5.png", "4-4.png"]) }],
   },
   {
-    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: `${U}/2024/12/2-4.png`,
+    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: u("2024/12/2-4.png", editorialPhotos.logistics),
     variants: [
       { specs: s(["Size", "12x4mm – 100x12mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & painted", gallery: g("2024/12", ["1-5.png", "2-6.png"]) },
       { title: "Hot Rolled Sheets", specs: s(["Thickness", "1.30mm – 50.00mm"], ["Width", "1000mm – 1500mm – 2000mm"], ["Length", "2000mm – 12000mm"]), gallery: [] },
@@ -186,31 +189,31 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "round-tube-products", title: "Round Tube Products", subtitle: "Steel Products : ROUND TUBES", thumb: `${U}/2024/12/3-4.png`,
+    slug: "round-tube-products", title: "Round Tube Products", subtitle: "Steel Products : ROUND TUBES", thumb: u("2024/12/3-4.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Diameter", "Ø 16mm – Ø 165mm"], ["Thickness", "0.60mm – 6.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: g("2024/12", ["1-6.png", "2-7.png", "3-6.png"]) }],
   },
   {
-    slug: "square-tubes", title: "Square Tubes", subtitle: "Steel Products", thumb: `${U}/2024/12/4-3.png`,
+    slug: "square-tubes", title: "Square Tubes", subtitle: "Steel Products", thumb: u("2024/12/4-3.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Size", "20x20mm – 200x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), gallery: g("2024/12", ["1-7.png", "2-8.png", "3-7.png"]) }],
   },
   {
-    slug: "rectangular-tubes", title: "Rectangular Tubes", subtitle: "Steel Products", thumb: `${U}/2024/12/5-4.png`,
+    slug: "rectangular-tubes", title: "Rectangular Tubes", subtitle: "Steel Products", thumb: u("2024/12/5-4.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Size", "20x30mm – 250x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: g("2024/12", ["1-8.png", "2-9.png", "3-8.png", "4-5.png"]) }],
   },
   {
-    slug: "equal-angle-bars", title: "Equal Angle Bars", subtitle: "Steel Products", thumb: `${U}/2024/12/6-3.png`,
+    slug: "equal-angle-bars", title: "Equal Angle Bars", subtitle: "Steel Products", thumb: u("2024/12/6-3.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Size", "20x20mm – 120x120mm"], ["Thickness", "2.50mm – 12.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as hot dipped galvanized and sand blasted & painted", gallery: g("2024/12", ["1-9.png", "2-10.png", "3-9.png"]) }],
   },
   {
-    slug: "square-bars", title: "Square Bars", subtitle: "Steel Products", thumb: `${U}/2024/12/7-3.png`,
+    slug: "square-bars", title: "Square Bars", subtitle: "Steel Products", thumb: u("2024/12/7-3.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Size", "7x7mm – 25x25mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: g("2024/12", ["1-10.png", "2-11.png"]) }],
   },
   {
-    slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: `${U}/2024/12/8-3.png`,
+    slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: u("2024/12/8-3.png", editorialPhotos.logistics),
     variants: [{ specs: s(["Diameter", "5.0mm – 32.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: g("2024/12", ["1-11.png", "2-12.png", "3-10.png"]) }],
   },
   {
-    slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: `${U}/2024/12/9-3.png`,
+    slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: u("2024/12/9-3.png", editorialPhotos.logistics),
     variants: [
       { title: "Chequered Steel Plate (Tear Drop Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: g("2024/12", ["1-12.png", "2-13.png", "3-11.png"]) },
       { title: "Chequered Steel Plate (Diamond Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: g("2024/12", ["1-13.png", "2-14.png", "3-12.png"]) },
@@ -221,22 +224,22 @@ export const products: Product[] = [
 export const certificates = g("2024/12", ["tax.png", "immib-uyelik.png", "faaliyet-belgesi.png", "marka-tescil.png"]);
 
 export const homeSectors = [
-  { slug: "construction-materials", title: "Construction Materials", summary: "Rebar, flat steel, plates, angles, bars & structural tubes.", img: `${U}/2024/12/SAHAN-DEMIR.png` },
-  { slug: "agricultural-equipments", title: "Agricultural Equipments", summary: "Farm machinery, greenhouses & complete irrigation systems.", img: `${U}/2024/12/SAHAN-TRAKTOR.png` },
-  { slug: "foodstuffs-consumer-products", title: "Foodstuffs & Consumer Products", summary: "Bulk staple foods, beverages & household consumer goods.", img: `${U}/2024/12/Adsiz-tasarim-14.png` },
-  { slug: "home-office-school-furnitures", title: "Home, Office & School Furnitures", summary: "Turnkey furnishing for residential, commercial & school spaces.", img: `${U}/2024/12/Adsiz-tasarim-30.png` },
-  { slug: "tanker-trailer", title: "Tankers and Trailers", summary: "Fuel, LPG & water tankers plus heavy-duty semi-trailers.", img: `${U}/2024/12/SAHAN-TANKER.png` },
-  { slug: "electric-materials", title: "Electric Materials", summary: "Cables, switchgear, transformers & project power equipment.", img: `${U}/2024/12/SAHAN-ELEKTRIK.png` },
+  { slug: "construction-materials", title: "Construction Materials", summary: "Rebar, flat steel, plates, angles, bars & structural tubes.", img: u("2024/12/SAHAN-DEMIR.png") },
+  { slug: "agricultural-equipments", title: "Agricultural Equipments", summary: "Farm machinery, greenhouses & complete irrigation systems.", img: u("2024/12/SAHAN-TRAKTOR.png") },
+  { slug: "foodstuffs-consumer-products", title: "Foodstuffs & Consumer Products", summary: "Bulk staple foods, beverages & household consumer goods.", img: u("2024/12/Adsiz-tasarim-14.png") },
+  { slug: "home-office-school-furnitures", title: "Home, Office & School Furnitures", summary: "Turnkey furnishing for residential, commercial & school spaces.", img: u("2024/12/Adsiz-tasarim-30.png") },
+  { slug: "tanker-trailer", title: "Tankers and Trailers", summary: "Fuel, LPG & water tankers plus heavy-duty semi-trailers.", img: u("2024/12/SAHAN-TANKER.png") },
+  { slug: "electric-materials", title: "Electric Materials", summary: "Cables, switchgear, transformers & project power equipment.", img: u("2024/12/SAHAN-ELEKTRIK.png") },
 ];
 export const partners = [...["somgas:3", "premier bank:11", "golis:10", "tameer:9", "rayans:8", "agabsoor:7", "daryeel:6", "rays:5", "towfiq:4", "nugaal:2", "sagal:1"].map((p) => {
   const [name, n] = p.split(":");
   if (name === "agabsoor") return { name: "Agabsoor Building Material", img: agabsoorAsset.url };
-  return { name: name ?? "", img: partnerLogos[`/src/assets/partner-logo-${n ?? ""}.png.asset.json`]?.url ?? `${U}/2024/12/${n ?? ""}.png` };
+  return { name: name ?? "", img: partnerLogos[`/src/assets/partner-logo-${n ?? ""}.png.asset.json`]?.url ?? "" };
 }), { name: "Kowkab Steel", img: kowkabSteelAsset.url }];
 export const values = [
-  { title: "Integrity", summary: "Honest commitments on every contract and tender.", img: `${U}/2024/12/Adsiz-tasarim-27.png` },
-  { title: "Transparency", summary: "Clear pricing, documentation, and shipment updates.", img: `${U}/2024/12/Adsiz-tasarim-28.png` },
-  { title: "Quality", summary: "Verified Turkish manufacturers and strict inspection.", img: `${U}/2024/12/Adsiz-tasarim-29.png` },
+  { title: "Integrity", summary: "Honest commitments on every contract and tender.", img: u("2024/12/Adsiz-tasarim-27.png") },
+  { title: "Transparency", summary: "Clear pricing, documentation, and shipment updates.", img: u("2024/12/Adsiz-tasarim-28.png") },
+  { title: "Quality", summary: "Verified Turkish manufacturers and strict inspection.", img: u("2024/12/Adsiz-tasarim-29.png") },
 ];
 
 export const differencePillars = [
@@ -252,9 +255,9 @@ export const processSteps = [
   { step: "03", title: "Customs & Export Clearance", description: "Our Istanbul operations desk handles export licensing, certificates of origin, and customs formalities." },
   { step: "04", title: "Global Maritime Delivery", description: "Coordinated sea, air, and overland freight right to your destination port or project site." },
 ] as const;
-export const aboutImg = `${U}/2024/12/sahanaboutus.png`;
-export const talkImg = `${U}/2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg`;
-export const pageImgs = { about: `${U}/2024/12/sahan-gif.gif`, mission: `${U}/2024/12/missionvision.gif`, difference: `${U}/2024/12/sahangif1.gif`, contact: `${U}/2024/12/import-export-istanbul-company.jpg`, services: `${U}/2024/12/services-2.png` };
+export const aboutImg = u("2024/12/sahanaboutus.png");
+export const talkImg = u("2024/12/ithalat-ihracat-firmasi-1-e1735224499258.jpg");
+export const pageImgs = { about: u("2024/12/sahan-gif.gif"), mission: u("2024/12/missionvision.gif", u("2024/12/sahanaboutus.png")), difference: u("2024/12/sahangif1.gif", editorialPhotos.consulting), contact: u("2024/12/import-export-istanbul-company.jpg"), services: u("2024/12/services-2.png", editorialPhotos.logistics) };
 export const servicesContent = {
   title: "Our Services",
   intro:
