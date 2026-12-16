@@ -67,7 +67,7 @@ export const Route = createFileRoute("/contact")({
               href={company.map}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-primary transition hover:text-accent"
+              className="inline-flex items-center gap-1 text-xs font-bold text-primary transition hover:text-accent"
             >
               Directions <ArrowUpRight className="size-3.5" />
             </a>

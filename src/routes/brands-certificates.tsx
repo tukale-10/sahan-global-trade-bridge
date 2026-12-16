@@ -62,9 +62,7 @@ export const Route = createFileRoute("/brands-certificates")({
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Official Documentation</p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary">Inspect Our Registrations</h2>
             <p className="mt-2 text-base text-muted-foreground">
-              {certificates.length > 0
-                ? "Click any certificate below to view the full-resolution document for tender pre-qualification and buyer due diligence."
-                : "Copies of our tax, İMMİB membership, activity and trademark certificates are available on request for tender pre-qualification and buyer due diligence."}
+              Click any certificate below to view the full-resolution document for tender pre-qualification and buyer due diligence.
             </p>
           </div>
           <Button asChild variant="outline" className="shrink-0 font-display font-semibold">

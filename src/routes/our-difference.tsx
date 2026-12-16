@@ -15,12 +15,12 @@ export const Route = createFileRoute("/our-difference")({
         eyebrow="Why Sahan Export"
         title="Our Difference"
         subtitle="Professionalism, flexibility, market understanding, and direct Turkish factory access on every order."
-        image={editorialPhotos.steelYard}
+        image={editorialPhotos.logistics}
       />
       <section className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
           <img src={pageImgs.difference} alt="Our difference" className="w-full rounded-2xl border bg-card shadow-lg" />
-          <img src={editorialPhotos.freight} alt="Factory-direct supply logistics" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-md" />
+          <img src={editorialPhotos.logistics} alt="Factory-direct supply logistics" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-md" />
           <div className="rounded-2xl border bg-secondary/60 p-6">
             <div className="flex items-center gap-3">
               <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent/15 text-accent"><ShieldCheck className="size-5" /></span>

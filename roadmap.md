@@ -25,11 +25,3 @@
 ## Logos & Mission
 - [x] Trim partner logos so they fill their cards
 - [x] Replace old Mission graphic with a site-styled card
-
-## News presentation
-- [x] Add dedicated published-article pages and compact linked news cards
-- [x] Verify article navigation, direct addresses, and phone layout
-
-## Phone review
-- [x] Review every public page at phone widths and fix layout, image and menu problems
-- [x] Check every photo loads and matches its subject

@@ -27,7 +27,7 @@ function ServicesPage() {
         eyebrow="What We Deliver"
         title={servicesContent.title}
         subtitle="Single-source procurement, consulting, logistics, and turnkey project completion from Türkiye."
-        image={editorialPhotos.heroPort}
+        image={editorialPhotos.consulting}
       />
 
       <section className="border-b bg-secondary/50">
@@ -65,10 +65,10 @@ function ServicesPage() {
 
       <section className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <img src={editorialPhotos.office} alt="Sahan Export Istanbul consultancy" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg" />
+          <img src={editorialPhotos.consulting} alt="Sahan Export Istanbul consultancy" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg" />
           <div className="grid grid-cols-2 gap-4">
             <img src={pageImgs.services} alt="Sahan Export services" className="aspect-square w-full rounded-xl border bg-card object-cover shadow-sm" />
-            <img src={editorialPhotos.freight} alt="Logistics and steel supply" className="aspect-square w-full rounded-xl object-cover shadow-sm" />
+            <img src={editorialPhotos.logistics} alt="Logistics and steel supply" className="aspect-square w-full rounded-xl object-cover shadow-sm" />
           </div>
           <div className="rounded-2xl border bg-navy-deep p-6 text-primary-foreground shadow-md">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Single-Desk Accountability</p>
