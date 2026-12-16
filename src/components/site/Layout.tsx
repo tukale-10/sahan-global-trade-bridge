@@ -49,22 +49,22 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="bg-navy-deep text-primary-foreground/85">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 text-xs">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-0.5 text-xs">
           <span className="hidden items-center gap-1.5 sm:flex">
             <MapPin className="size-3.5 text-accent" />
             Istanbul, Türkiye · Global Export &amp; Procurement
           </span>
-          <div className="ml-auto flex items-center gap-4">
+          <div className="ml-auto flex items-center gap-3">
             <a href="tel:+902125349344" className="hidden items-center gap-1.5 font-medium transition hover:text-accent md:flex">
               <Phone className="size-3.5 text-accent" />{company.phone}
             </a>
-            <a href={`mailto:${company.email}`} className="flex items-center gap-1.5 font-medium transition hover:text-accent">
+            <a href={`mailto:${company.email}`} className="flex min-h-9 items-center gap-1.5 font-medium transition hover:text-accent">
               <Mail className="size-3.5 text-accent" />{company.email}
             </a>
-            <div className="flex items-center gap-2.5 border-l border-primary-foreground/20 pl-3">
-              <a href={company.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="transition hover:text-accent"><Facebook className="size-3.5" /></a>
-              <a href={company.social.x} target="_blank" rel="noreferrer" aria-label="X" className="transition hover:text-accent"><Twitter className="size-3.5" /></a>
-              <a href={company.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition hover:text-accent"><Linkedin className="size-3.5" /></a>
+            <div className="flex items-center border-l border-primary-foreground/20 pl-1.5">
+              <a href={company.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="flex size-9 items-center justify-center transition hover:text-accent"><Facebook className="size-3.5" /></a>
+              <a href={company.social.x} target="_blank" rel="noreferrer" aria-label="X" className="flex size-9 items-center justify-center transition hover:text-accent"><Twitter className="size-3.5" /></a>
+              <a href={company.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex size-9 items-center justify-center transition hover:text-accent"><Linkedin className="size-3.5" /></a>
             </div>
           </div>
         </div>
@@ -138,28 +138,28 @@ export function Footer() {
           <div className="inline-block rounded-lg bg-background p-2.5 shadow-sm"><img src={company.logo} alt="Sahan Export" className="h-9 w-auto" loading="lazy" /></div>
           <p className="mt-4 text-sm leading-relaxed text-primary-foreground/75">Export, procurement and supply from Türkiye to customers worldwide since 2012.</p>
           <div className="mt-5 flex items-center gap-3">
-            <a href={company.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full bg-primary-foreground/10 p-2 transition hover:bg-accent hover:text-accent-foreground"><Facebook className="size-4" /></a>
-            <a href={company.social.x} target="_blank" rel="noreferrer" aria-label="X" className="rounded-full bg-primary-foreground/10 p-2 transition hover:bg-accent hover:text-accent-foreground"><Twitter className="size-4" /></a>
-            <a href={company.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-full bg-primary-foreground/10 p-2 transition hover:bg-accent hover:text-accent-foreground"><Linkedin className="size-4" /></a>
+            <a href={company.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/10 transition hover:bg-accent hover:text-accent-foreground"><Facebook className="size-4" /></a>
+            <a href={company.social.x} target="_blank" rel="noreferrer" aria-label="X" className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/10 transition hover:bg-accent hover:text-accent-foreground"><Twitter className="size-4" /></a>
+            <a href={company.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/10 transition hover:bg-accent hover:text-accent-foreground"><Linkedin className="size-4" /></a>
           </div>
         </div>
         <div>
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-accent">Corporate</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
-            {corporate.map((c) => <li key={c.to}><Link to={c.to} className="hover:text-accent">{c.title}</Link></li>)}
-            <li><Link to="/services" className="hover:text-accent">Services</Link></li>
-            <li><Link to="/track-record" className="hover:text-accent">Track Record</Link></li>
+          <ul className="mt-2 text-sm text-primary-foreground/80">
+            {corporate.map((c) => <li key={c.to}><Link to={c.to} className="inline-block py-1.5 hover:text-accent">{c.title}</Link></li>)}
+            <li><Link to="/services" className="inline-block py-1.5 hover:text-accent">Services</Link></li>
+            <li><Link to="/track-record" className="inline-block py-1.5 hover:text-accent">Track Record</Link></li>
           </ul>
         </div>
         <div>
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-accent">Sectors</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">{sectors.map((s) => <li key={s.slug}><Link to="/sectors/$slug" params={{ slug: s.slug }} className="hover:text-accent">{s.title}</Link></li>)}</ul>
+          <ul className="mt-2 text-sm text-primary-foreground/80">{sectors.map((s) => <li key={s.slug}><Link to="/sectors/$slug" params={{ slug: s.slug }} className="inline-block py-1.5 hover:text-accent">{s.title}</Link></li>)}</ul>
         </div>
         <div className="min-w-0 space-y-3 text-sm text-primary-foreground/80">
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-accent">Contact</h3>
           <p className="flex gap-2.5 leading-relaxed"><MapPin className="mt-0.5 size-4 shrink-0 text-accent" />{company.address}</p>
-          <p className="flex items-center gap-2.5"><Phone className="size-4 shrink-0 text-accent" /><a href="tel:+902125349344" className="hover:text-accent">{company.phone}</a></p>
-          <p className="flex items-center gap-2.5"><Mail className="size-4 shrink-0 text-accent" /><a href={`mailto:${company.email}`} className="min-w-0 break-all hover:text-accent">{company.email}</a></p>
+          <p className="flex items-center gap-2.5"><Phone className="size-4 shrink-0 text-accent" /><a href="tel:+902125349344" className="inline-block py-1.5 hover:text-accent">{company.phone}</a></p>
+          <p className="flex items-center gap-2.5"><Mail className="size-4 shrink-0 text-accent" /><a href={`mailto:${company.email}`} className="min-w-0 break-all py-1.5 hover:text-accent">{company.email}</a></p>
         </div>
       </div>
       <div className="border-t border-primary-foreground/10 py-5 text-center text-xs text-primary-foreground/60">© {new Date().getFullYear()} Sahan Export LLC. All rights reserved.</div>
@@ -185,16 +185,16 @@ export function PageHero({
       <img src={image ?? editorialPhotos.heroPort} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/85 to-navy-deep/55" />
       <div className="mx-auto max-w-7xl px-4 py-12 md:py-24">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-primary-foreground/70">
-          <Link to="/" className="transition hover:text-accent">Home</Link>
+        <div className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-primary-foreground/70">
+          <Link to="/" className="py-2 transition hover:text-accent">Home</Link>
           {parent && (
             <>
               <ChevronRight className="size-3.5" />
-              <Link to={parent.to} className="transition hover:text-accent">{parent.label}</Link>
+              <Link to={parent.to} className="py-2 transition hover:text-accent">{parent.label}</Link>
             </>
           )}
           <ChevronRight className="size-3.5" />
-          <span className="text-accent">{title}</span>
+          <span className="py-2 text-accent">{title}</span>
         </div>
         {eyebrow && <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>}
         <h1 className={cn("max-w-3xl break-words font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl", eyebrow ? "mt-2" : "mt-4")}>{title}</h1>
