@@ -29,3 +29,7 @@
 ## News presentation
 - [x] Add dedicated published-article pages and compact linked news cards
 - [x] Verify article navigation, direct addresses, and phone layout
+
+## Photo quality pass (2026-12-16)
+- [x] Replace generic stock photos with sharper, product-specific real photographs (Pexels/Unsplash only, never AI).
+- [x] Cover: steel products (rebar, flat products, tubes, angles, plates), trailers (tanker, lowbed, flatbed, tipper, curtain), agriculture, foodstuffs, furniture, electrical.

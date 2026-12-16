@@ -50,7 +50,7 @@ function ProductPage() {
         <div className="space-y-10">
           {product.variants.map((v, i) => (
             <div key={v.title ?? i} className="grid min-w-0 items-start gap-8 rounded-3xl border bg-card p-4 shadow-xs sm:p-6 md:p-8 lg:grid-cols-12">
-              <div className="min-w-0 lg:col-span-6">
+              <div className={v.gallery.length > 0 ? "min-w-0 lg:col-span-6" : "min-w-0 lg:col-span-12"}>
                 <div className="flex items-center gap-3">
                   {product.variants.length > 1 && (
                     <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 font-display text-xs font-extrabold text-accent">
@@ -80,10 +80,12 @@ function ProductPage() {
                 )}
               </div>
 
-              <div className="min-w-0 lg:col-span-6">
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Product Photos · Click to Zoom</p>
-                <Gallery images={v.gallery} alt={v.title ?? product.title} />
-              </div>
+              {v.gallery.length > 0 && (
+                <div className="min-w-0 lg:col-span-6">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Product Photos · Click to Zoom</p>
+                  <Gallery images={v.gallery} alt={v.title ?? product.title} />
+                </div>
+              )}
             </div>
           ))}
         </div>
