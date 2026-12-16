@@ -27,6 +27,18 @@ function Dropdown({ label, active, items }: { label: string; active: boolean; it
 const itemCls = "block rounded-xl px-3.5 py-2.5 transition hover:bg-secondary";
 const mobileItemCls = "flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-foreground/85 transition hover:bg-secondary hover:text-primary";
 
+function MobileGroup({ label, defaultOpen, children }: { label: string; defaultOpen: boolean; children: ReactNode }) {
+  const [expanded, setExpanded] = useState(defaultOpen);
+  return (
+    <div>
+      <button type="button" aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className={cn(mobileItemCls, "w-full justify-between font-semibold")}>
+        {label}<ChevronDown className={cn("size-4 opacity-70 transition-transform", expanded && "rotate-180")} />
+      </button>
+      {expanded && <div className="ml-3 flex flex-col gap-0.5 border-l-2 border-accent/40 pl-2">{children}</div>}
+    </div>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -79,8 +91,8 @@ export function Header() {
               <SheetHeader className="border-b pb-4 text-left">
                 <SheetTitle><img src={company.logo} alt="Sahan Export" className="h-10 w-auto" /></SheetTitle>
               </SheetHeader>
-              <nav className="mt-4 flex flex-col gap-1" onClick={() => setOpen(false)}>
-                {topItems.map(row => {const children = menu.filter(r => r.payload["parentId"] === row.id); return children.length ? <div key={row.id}><p className="px-3.5 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">{row.payload["label"]}</p>{children.map(child => renderLink(child, true))}</div> : renderLink(row, true);})}
+              <nav className="mt-4 flex flex-col gap-1" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }}>
+                {topItems.map(row => {const children = menu.filter(r => r.payload["parentId"] === row.id); return children.length ? <MobileGroup key={row.id} label={row.payload["label"]} defaultOpen={children.some(c => c.payload["path"] === pathname)}>{children.map(child => renderLink(child, true))}</MobileGroup> : renderLink(row, true);})}
               </nav>
               <div className="mt-6 space-y-2.5 border-t pt-5 text-xs text-muted-foreground">
                 <a href="tel:+902125349344" className="flex items-center gap-2 font-semibold text-primary"><Phone className="size-3.5 text-accent" />{company.phone}</a>
