@@ -89,8 +89,8 @@ function Index() {
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 lg:gap-14 py-16 md:py-24 lg:grid-cols-2">
         <div className="grid grid-cols-12 gap-4">
           <img src={editorialPhotos.consulting} alt="Sahan Export trade consultancy in Istanbul" loading="lazy" className="col-span-12 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
-          <img src={aboutImg} alt="Sahan Export team" loading="lazy" className="col-span-7 aspect-[4/3] w-full rounded-2xl border bg-card object-cover shadow-md" />
-          <img src={heroImage} alt="Maritime container shipping" loading="lazy" className="col-span-5 aspect-[4/3] w-full rounded-2xl object-cover shadow-md" />
+          <img src={aboutImg} alt="Sahan Export team" loading="lazy" className="col-span-6 aspect-[4/3] w-full rounded-2xl border bg-card object-cover shadow-md" />
+          <img src={heroImage} alt="Maritime container shipping" loading="lazy" className="col-span-6 aspect-[4/3] w-full rounded-2xl object-cover shadow-md" />
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">About Us</p>
