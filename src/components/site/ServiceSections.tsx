@@ -2,14 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Factory, Landmark, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "./ContentProvider";
-import { editorialPhotos, homeSectors } from "@/data/site";
+import { Gallery } from "./Layout";
+import { editorialPhotos, homeSectors, kitchenGallery } from "@/data/site";
 
 const turnkeyTracks = [
   {
     icon: UtensilsCrossed,
     eyebrow: "Hospitality & Residential",
     title: "HORECA & Turnkey Furnishing",
-    photo: editorialPhotos.consulting,
+    photo: editorialPhotos.commercialKitchen,
     description:
       "End-to-end furnishing and equipment procurement for hotels, hospitals, restaurants, cafes, offices, and residential towers.",
     bullets: [
@@ -103,6 +104,23 @@ export function TurnkeySolutionsSection() {
           })}
         </div>
       </div>
+    </section>
+  );
+}
+
+export function KitchenGallerySection() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20">
+      <div className="mb-8 max-w-2xl">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">HORECA Projects</p>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
+          Commercial Kitchen Equipment
+        </h2>
+        <p className="mt-2 text-base text-muted-foreground">
+          Cooking lines, ovens, extraction hoods, stainless steel worktops, and cookware for hotels, restaurants, and cafes.
+        </p>
+      </div>
+      <Gallery images={kitchenGallery} alt="Commercial kitchen equipment" />
     </section>
   );
 }

@@ -48,7 +48,11 @@ const image = z
   .max(2048)
   .refine(
     (v) =>
-      !v || v.startsWith("storage:") || v.startsWith("/__l5e/assets-v1/") || /^https:\/\//.test(v),
+      !v ||
+      v.startsWith("storage:") ||
+      v.startsWith("/__l5e/assets-v1/") ||
+      v.startsWith("/photos/") ||
+      /^https:\/\//.test(v),
     "Use an HTTPS image URL or upload a photo",
   );
 const title = z.string().trim().min(1).max(250);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validateMenu, payloadSchemas, type ContentRow } from "@/lib/content-model";
+import { defaults, validateMenu, payloadSchemas, type ContentRow } from "@/lib/content-model";
 const row = (id: string, path: string, parentId = ""): ContentRow => ({
   id,
   payload: { label: id, path, parentId },
@@ -51,6 +51,11 @@ describe("Admin content rules", () => {
 });
 
 describe("Imported photography", () => {
+  it("allows a sector that uses supplied photos to be saved", () => {
+    const sector = defaults("sectors", "agricultural-equipments");
+    expect(sector["gallery"]).toContain("/photos/greenhouse-multispan.jpg");
+    expect(payloadSchemas.sectors.safeParse(sector).success).toBe(true);
+  });
   it("allows existing CDN asset photos", () => {
     expect(
       payloadSchemas.projects.safeParse({
