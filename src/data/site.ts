@@ -137,7 +137,7 @@ export const sectors: Sector[] = [
       { heading: "Irrigation systems", items: ["Linear İrrigation System", "Center Pivot System"] },
       { heading: "Greenhouse materials" },
     ],
-    gallery: [own("greenhouse-multispan"), own("irrigation-pivot-aerial"), own("irrigation-pivot-field"), ...pxs("field-sprayer", "tractor-spraying", "tractor-spreader")],
+    gallery: [own("farm-seed-drill"), own("greenhouse-multispan"), own("irrigation-pivot-aerial"), own("irrigation-pivot-field"), ...pxs("field-sprayer", "tractor-spraying")],
   },
   {
     slug: "electric-materials",
@@ -153,7 +153,7 @@ export const sectors: Sector[] = [
         items: ["Power plant system and installation", "Generators", "Transmission lines and wires", "Electrical materials", "Industrial machine equipment’s", "Solar energy systems"],
       },
     ],
-    gallery: gx("2025/01", ["1-2.png", "2-2.png", "3-2.png", "4-2.png", "5-2.png", "6-2.png"], ["cable-reels", "substation", "switchyard", "control-panels"]),
+    gallery: [own("electric-cable-reels"), own("electric-generator"), ...pxs("substation", "switchyard", "control-panels")],
   },
   {
     slug: "foodstuffs-consumer-products",
@@ -163,7 +163,7 @@ export const sectors: Sector[] = [
       "Over the last 13 years the firm has enjoyed substantial growth, especially in the Ethiopia and somalia.",
     ],
     blocks: [],
-    gallery: gx("2025/01", ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"], ["flour-sacks", "supermarket-aisle", "goods-warehouse", "pasta-jars"]),
+    gallery: ["food-tomato-paste", "food-pasta-packing", "food-sunflower-oil"].map(own),
   },
   {
     slug: "home-office-school-furnitures",
@@ -177,7 +177,7 @@ export const sectors: Sector[] = [
       { heading: "School furniture", text: "Desks, chairs, bookcases, blackboards, whiteboards, science lab tables, and student lounge furniture." },
       { heading: "Furniture for the home", text: "Sofas, chairs, coffee tables, dining tables, beds, nightstands, entertainment centers, rugs, lamps, and storage options (bookcases, storage ottomans, etc.)" },
     ],
-    gallery: gx("2025/01", ["1-1.png", "2-1.png", "3-1.png", "4-1.png", "5-1.png", "6-1.png", "7.png", "8.png", "9.png"], ["office-desks", "classroom-desks", "living-room", "study-room", "modern-living-room", "office-workstations"]),
+    gallery: [own("furniture-classroom"), own("furniture-bedroom"), ...pxs("office-desks", "living-room", "modern-living-room", "office-workstations")],
     note: "Contact us for hundreds of different types of products and catalogues.",
   },
   {
@@ -187,12 +187,12 @@ export const sectors: Sector[] = [
     blocks: [],
     gallery: [],
     cards: [
-      { title: "Petrol Tanker", img: u("2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg", px("fuel-tanker")) },
-      { title: "LPG Tanker", img: u("2025/01/tanker-dis-ticaret-firmasi-1.jpg", px("polished-tanker")) },
-      { title: "Lowbed", img: u("2025/01/lowbed-dis-ticaret-firmasi-5.jpg", px("lowbed-trailer")) },
+      { title: "Petrol Tanker", img: own("trailer-petrol-tanker") },
+      { title: "LPG Tanker", img: own("trailer-lpg-tanker") },
+      { title: "Lowbed", img: own("trailer-lowbed") },
       { title: "Tipper", img: own("trailer-tipper") },
       { title: "Multi Cargo Carrier", img: own("trailer-dropside") },
-      { title: "Flatbed", img: u("2025/01/flatbed-dis-ticaret-firmasi-1.jpg", px("flatbed-trailer")) },
+      { title: "Flatbed", img: own("trailer-flatbed") },
     ],
   },
 ];
@@ -204,11 +204,11 @@ const s = (...p: [string, string][]) => p.map(([label, value]) => ({ label, valu
 
 export const products: Product[] = [
   {
-    slug: "deformed-reinforcing-steel-bars", title: "Deformed Reinforcing Steel Bars", subtitle: "Steel Bar", thumb: u("2024/12/crop-0-0-436-280-0-1-3.png", px("rebar-stacked")),
+    slug: "deformed-reinforcing-steel-bars", title: "Deformed Reinforcing Steel Bars", subtitle: "Steel Bar", thumb: own("steel-rebar"),
     variants: [{ specs: s(["Length", "6 Meters up to 16 Meters"], ["Dimension", "Once folded bundles available"], ["Diameters Range", "Ø 8 mm – Ø 50 mm"], ["Lengths Range", "6 mt – 18 mt"]), gallery: gx("2024/12", ["1-4.png", "2-5.png", "3-5.png", "4-4.png"], ["rebar-stacked", "rebar-bundle", "rebar-closeup", "rebar-site"]) }],
   },
   {
-    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: u("2024/12/2-4.png", px("hot-rolled-coils")),
+    slug: "flat-products", title: "Flat Products", subtitle: "Steel Products", thumb: own("steel-flat-products"),
     variants: [
       { specs: s(["Size", "12x4mm – 100x12mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & painted", gallery: gx("2024/12", ["1-5.png", "2-6.png"], ["steel-sheets-warehouse"]) },
       { title: "Hot Rolled Sheets", specs: s(["Thickness", "1.30mm – 50.00mm"], ["Width", "1000mm – 1500mm – 2000mm"], ["Length", "2000mm – 12000mm"]), gallery: pxs("hot-rolled-coils") },
@@ -216,31 +216,31 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "round-tube-products", title: "Round Tube Products", subtitle: "Steel Products : ROUND TUBES", thumb: u("2024/12/3-4.png", px("round-tubes")),
+    slug: "round-tube-products", title: "Round Tube Products", subtitle: "Steel Products : ROUND TUBES", thumb: own("steel-round-tubes"),
     variants: [{ specs: s(["Diameter", "Ø 16mm – Ø 165mm"], ["Thickness", "0.60mm – 6.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: gx("2024/12", ["1-6.png", "2-7.png", "3-6.png"], ["round-tubes", "tube-racks", "pipe-warehouse"]) }],
   },
   {
-    slug: "square-tubes", title: "Square Tubes", subtitle: "Steel Products", thumb: u("2024/12/4-3.png", px("tubing-shelves")),
+    slug: "square-tubes", title: "Square Tubes", subtitle: "Steel Products", thumb: own("steel-square-tubes"),
     variants: [{ specs: s(["Size", "20x20mm – 200x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), gallery: gx("2024/12", ["1-7.png", "2-8.png", "3-7.png"], ["tubing-shelves", "steel-sections-crane"]) }],
   },
   {
-    slug: "rectangular-tubes", title: "Rectangular Tubes", subtitle: "Steel Products", thumb: u("2024/12/5-4.png", px("steel-sections-bundles")),
+    slug: "rectangular-tubes", title: "Rectangular Tubes", subtitle: "Steel Products", thumb: own("steel-rectangular-tubes"),
     variants: [{ specs: s(["Size", "20x30mm – 250x200mm"], ["Thickness", "0.60mm – 10.00mm"], ["Length", "4000mm – 12000mm"]), note: "Also available as “Galvanized”", gallery: gx("2024/12", ["1-8.png", "2-9.png", "3-8.png", "4-5.png"], ["steel-sections-bundles", "steel-sections-yard"]) }],
   },
   {
-    slug: "equal-angle-bars", title: "Equal Angle Bars", subtitle: "Steel Products", thumb: u("2024/12/6-3.png", px("angle-bars")),
+    slug: "equal-angle-bars", title: "Equal Angle Bars", subtitle: "Steel Products", thumb: own("steel-angle-bars"),
     variants: [{ specs: s(["Size", "20x20mm – 120x120mm"], ["Thickness", "2.50mm – 12.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as hot dipped galvanized and sand blasted & painted", gallery: gx("2024/12", ["1-9.png", "2-10.png", "3-9.png"], ["angle-bars"]) }],
   },
   {
-    slug: "square-bars", title: "Square Bars", subtitle: "Steel Products", thumb: u("2024/12/7-3.png", px("steel-bars-bundle")),
+    slug: "square-bars", title: "Square Bars", subtitle: "Steel Products", thumb: own("steel-square-bars"),
     variants: [{ specs: s(["Size", "7x7mm – 25x25mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: gx("2024/12", ["1-10.png", "2-11.png"], ["steel-bars-bundle"]) }],
   },
   {
-    slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: u("2024/12/8-3.png", px("steel-bars-yard")),
+    slug: "round-steel-bar", title: "Round Steel Bar", subtitle: "Steel Products", thumb: own("steel-round-bars"),
     variants: [{ specs: s(["Diameter", "5.0mm – 32.00mm"], ["Length", "6000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized” and Sand Blasted & Painted", gallery: gx("2024/12", ["1-11.png", "2-12.png", "3-10.png"], ["steel-bars-yard", "wire-rod-coils"]) }],
   },
   {
-    slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: u("2024/12/9-3.png", px("tear-drop-plate")),
+    slug: "chequered-steel-plate", title: "Chequered Steel Plate", subtitle: "Steel Products", thumb: own("steel-chequered-plate"),
     variants: [
       { title: "Chequered Steel Plate (Tear Drop Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: gx("2024/12", ["1-12.png", "2-13.png", "3-11.png"], ["tear-drop-plate"]) },
       { title: "Chequered Steel Plate (Diamond Pattern)", specs: s(["Thickness", "1.50mm – 16.00mm"], ["Width", "1000mm – 1500mm"], ["Length", "2000mm – 12000mm"]), note: "Also available as “Hot Dipped Galvanized”", gallery: gx("2024/12", ["1-13.png", "2-14.png", "3-12.png"], ["diamond-plate"]) },
