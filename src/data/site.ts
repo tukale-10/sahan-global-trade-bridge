@@ -137,7 +137,7 @@ export const sectors: Sector[] = [
       { heading: "Irrigation systems", items: ["Linear İrrigation System", "Center Pivot System"] },
       { heading: "Greenhouse materials" },
     ],
-    gallery: [own("greenhouse-multispan"), own("irrigation-pivot-aerial"), own("irrigation-pivot-field"), ...pxs("field-sprayer", "tractor-spraying", "tractor-spreader")],
+    gallery: [own("farm-seed-drill"), own("greenhouse-multispan"), own("irrigation-pivot-aerial"), own("irrigation-pivot-field"), ...pxs("field-sprayer", "tractor-spraying")],
   },
   {
     slug: "electric-materials",
@@ -153,7 +153,7 @@ export const sectors: Sector[] = [
         items: ["Power plant system and installation", "Generators", "Transmission lines and wires", "Electrical materials", "Industrial machine equipment’s", "Solar energy systems"],
       },
     ],
-    gallery: gx("2025/01", ["1-2.png", "2-2.png", "3-2.png", "4-2.png", "5-2.png", "6-2.png"], ["cable-reels", "substation", "switchyard", "control-panels"]),
+    gallery: [own("electric-cable-reels"), own("electric-generator"), ...pxs("substation", "switchyard", "control-panels")],
   },
   {
     slug: "foodstuffs-consumer-products",
@@ -163,7 +163,7 @@ export const sectors: Sector[] = [
       "Over the last 13 years the firm has enjoyed substantial growth, especially in the Ethiopia and somalia.",
     ],
     blocks: [],
-    gallery: gx("2025/01", ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"], ["flour-sacks", "supermarket-aisle", "goods-warehouse", "pasta-jars"]),
+    gallery: ["food-tomato-paste", "food-pasta-packing", "food-sunflower-oil"].map(own),
   },
   {
     slug: "home-office-school-furnitures",
@@ -177,7 +177,7 @@ export const sectors: Sector[] = [
       { heading: "School furniture", text: "Desks, chairs, bookcases, blackboards, whiteboards, science lab tables, and student lounge furniture." },
       { heading: "Furniture for the home", text: "Sofas, chairs, coffee tables, dining tables, beds, nightstands, entertainment centers, rugs, lamps, and storage options (bookcases, storage ottomans, etc.)" },
     ],
-    gallery: gx("2025/01", ["1-1.png", "2-1.png", "3-1.png", "4-1.png", "5-1.png", "6-1.png", "7.png", "8.png", "9.png"], ["office-desks", "classroom-desks", "living-room", "study-room", "modern-living-room", "office-workstations"]),
+    gallery: [own("furniture-classroom"), own("furniture-bedroom"), ...pxs("office-desks", "living-room", "modern-living-room", "office-workstations")],
     note: "Contact us for hundreds of different types of products and catalogues.",
   },
   {
@@ -187,12 +187,12 @@ export const sectors: Sector[] = [
     blocks: [],
     gallery: [],
     cards: [
-      { title: "Petrol Tanker", img: u("2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg", px("fuel-tanker")) },
-      { title: "LPG Tanker", img: u("2025/01/tanker-dis-ticaret-firmasi-1.jpg", px("polished-tanker")) },
-      { title: "Lowbed", img: u("2025/01/lowbed-dis-ticaret-firmasi-5.jpg", px("lowbed-trailer")) },
+      { title: "Petrol Tanker", img: own("trailer-petrol-tanker") },
+      { title: "LPG Tanker", img: own("trailer-lpg-tanker") },
+      { title: "Lowbed", img: own("trailer-lowbed") },
       { title: "Tipper", img: own("trailer-tipper") },
       { title: "Multi Cargo Carrier", img: own("trailer-dropside") },
-      { title: "Flatbed", img: u("2025/01/flatbed-dis-ticaret-firmasi-1.jpg", px("flatbed-trailer")) },
+      { title: "Flatbed", img: own("trailer-flatbed") },
     ],
   },
 ];
