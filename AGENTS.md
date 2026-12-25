@@ -12,3 +12,4 @@
 
 - Admin presentation stays scoped to the admin layout and editors, using shared semantic tokens; dashboard counts come from managed content rather than illustrative analytics. Why: keep the public site unchanged and staff metrics truthful.
 - News detail routes use `news_.$id.tsx` so `/news/:id` renders independently of the listing; resolve only published IDs and preserve the CMS row ID as the stable address.
+- Photos supplied by Sahan live in public/photos and are referenced through `own()` in site.ts; the CMS image rule accepts `/photos/` paths. Why: saved records keep full image addresses, so hashed build paths would break.

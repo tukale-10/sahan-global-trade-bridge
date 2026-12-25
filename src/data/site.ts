@@ -28,6 +28,18 @@ const gx = (base: string, names: string[], fallback: string[]) => {
   return original.length ? original : pxs(...fallback);
 };
 
+// Photos supplied by Sahan. Served from public/photos so their addresses stay stable when staff save a record.
+const own = (name: string) => `/photos/${name}.jpg`;
+
+export const kitchenGallery = [
+  "kitchen-cooking-island",
+  "kitchen-chefs-range",
+  "kitchen-induction-line",
+  "kitchen-copper-cookware",
+  "kitchen-combi-ovens",
+  "kitchen-prep-station",
+].map(own);
+
 export const editorialPhotos = {
   heroPort: heroPortAsset.url,
   logistics: logisticsAsset.url,
@@ -43,6 +55,7 @@ export const editorialPhotos = {
   freight: px("flatbed-trailer"),
   office: px("office-workstations"),
   powerSupply: px("substation"),
+  commercialKitchen: own("kitchen-cooking-island"),
 };
 
 export const company = {
@@ -124,7 +137,7 @@ export const sectors: Sector[] = [
       { heading: "Irrigation systems", items: ["Linear İrrigation System", "Center Pivot System"] },
       { heading: "Greenhouse materials" },
     ],
-    gallery: gx("2025/01", ["Greenhouse-system-1024x768.jpg", "1-3.png", "2-3.png", "3-3.png", "4-3.png", "5-3.png", "6-3.png", "7-1.png", "8-1.png", "9-1.png", "10.png", "11.png", "12.png", "Adsiz-tasarim-16.png", "Adsiz-tasarim-17.png"], ["tractor-greenhouse", "linear-irrigation", "field-sprayer", "tractor-spraying", "tractor-spreader", "pivot-irrigation"]),
+    gallery: [own("greenhouse-multispan"), own("irrigation-pivot-aerial"), own("irrigation-pivot-field"), ...pxs("field-sprayer", "tractor-spraying", "tractor-spreader")],
   },
   {
     slug: "electric-materials",
@@ -177,8 +190,8 @@ export const sectors: Sector[] = [
       { title: "Petrol Tanker", img: u("2025/01/crop-0-0-1280-960-0-sahan-petrol-tanker-treyler.jpg", px("fuel-tanker")) },
       { title: "LPG Tanker", img: u("2025/01/tanker-dis-ticaret-firmasi-1.jpg", px("polished-tanker")) },
       { title: "Lowbed", img: u("2025/01/lowbed-dis-ticaret-firmasi-5.jpg", px("lowbed-trailer")) },
-      { title: "Tipper", img: u("2025/01/tipper-dis-ticaret-firmasi-2.jpg", px("tipper-truck")) },
-      { title: "Multi Cargo Carrier", img: u("2025/01/multi-cargo-carrier-dis-ticaret-firmasi-1.jpg", px("curtain-trailer")) },
+      { title: "Tipper", img: own("trailer-tipper") },
+      { title: "Multi Cargo Carrier", img: own("trailer-dropside") },
       { title: "Flatbed", img: u("2025/01/flatbed-dis-ticaret-firmasi-1.jpg", px("flatbed-trailer")) },
     ],
   },

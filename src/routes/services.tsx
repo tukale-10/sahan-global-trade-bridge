@@ -3,7 +3,7 @@ import { ArrowRight, Award, Briefcase, Factory, Globe2, PackageCheck, ShieldChec
 import { Button } from "@/components/ui/button";
 import { meta, PageHero } from "@/components/site/Layout";
 import { ProcessSection, StartInquirySection } from "@/components/site/HomeSections";
-import { ServiceSectorsStrip, TurnkeySolutionsSection } from "@/components/site/ServiceSections";
+import { KitchenGallerySection, ServiceSectorsStrip, TurnkeySolutionsSection } from "@/components/site/ServiceSections";
 import { editorialPhotos, pageImgs, servicesContent } from "@/data/site";
 
 const serviceDetails = [
@@ -115,6 +115,7 @@ function ServicesPage() {
       </section>
 
       <TurnkeySolutionsSection />
+      <KitchenGallerySection />
       <ProcessSection />
       <ServiceSectorsStrip />
       <StartInquirySection />
