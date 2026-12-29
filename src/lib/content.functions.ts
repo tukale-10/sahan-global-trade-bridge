@@ -122,6 +122,20 @@ export const deleteContent = createServerFn({ method: "POST" })
     if (error) throw new Error("Unable to delete content");
     return { ok: true };
   });
+// Turns a sign-in service refusal into a reason staff can act on.
+function staffAccountError(
+  error: { code?: string | undefined; message?: string | undefined },
+  fallback: string,
+) {
+  console.error("[staff accounts]", error.code, error.message);
+  if (error.code === "weak_password")
+    return "This password is too easy to guess or has appeared in a known data leak. Choose a longer, more unusual password.";
+  if (error.code === "email_exists" || error.code === "user_already_exists")
+    return "A staff account with this email already exists.";
+  if (error.code === "email_address_invalid" || error.code === "validation_failed")
+    return "This email address was not accepted. Check it for typing mistakes.";
+  return `${fallback} Please try again.`;
+}
 export const manageUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
@@ -162,7 +176,7 @@ export const manageUser = createServerFn({ method: "POST" })
         email_confirm: true,
         user_metadata: { display_name: data.name },
       });
-      if (error) throw new Error("Unable to create staff account. Check the email and password.");
+      if (error) throw new Error(staffAccountError(error, "Unable to create staff account."));
       id = created.user.id;
     }
     if (!id) throw new Error("Staff account required");
@@ -175,7 +189,7 @@ export const manageUser = createServerFn({ method: "POST" })
       const { error } = await supabaseAdmin.auth.admin.updateUserById(id, {
         password: data.password,
       });
-      if (error) throw new Error("Unable to update password");
+      if (error) throw new Error(staffAccountError(error, "Unable to update password."));
     }
     if (data.name) {
       const { error } = await supabaseAdmin
