@@ -29,7 +29,7 @@ export function LightboxGallery({
 
   return (
     <>
-      <div className={`grid gap-3 sm:gap-4 ${captions ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : gridCls}`}>
+      <div className={`grid gap-3 sm:gap-4 ${captions ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" : gridCls}`}>
         {images.map((src, i) => (
           <button
             key={src}
@@ -41,8 +41,10 @@ export function LightboxGallery({
               <img
                 src={src}
                 alt={captions?.[i] ?? `${alt} ${i + 1}`}
-                loading={i < 4 ? "eager" : "lazy"}
-                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+                className={captions
+                  ? "aspect-[3/4] w-full object-contain bg-background p-3 transition duration-500 group-hover:scale-105"
+                  : "aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"}
               />
               <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-navy-deep/50 via-transparent to-transparent p-3 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0">
                 <span className="inline-flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm">
